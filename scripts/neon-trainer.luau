@@ -1,4 +1,4 @@
--- NEON Trainer 3.4.0 von Raicoon für VISE (ab 1.0.1): deutsches Mod-Menü für den Story-Modus von GTA VI.
+-- NEON Trainer 3.5.0 von Raicoon für VISE (ab 1.0.1): deutsches Mod-Menü für den Story-Modus von GTA VI.
 -- Diese Datei, neon-teile.luau, neon-kleidung.luau und neon-waffen.luau gehören in den Ordner "scripts" neben vise.ini.
 -- POS1 öffnet und schließt das Menü, ENDE schaltet No-Clip um. Die Tasten lassen sich hier ändern:
 local KEY_MENU, KEY_NOCLIP = "HOME", "END"
@@ -11,304 +11,306 @@ end
 -- Name, Nummer und Signatur jeder benutzten Spielfunktion (Build 1.0.2.1, aus der GTA VI NativeDB, CC BY 4.0)
 local NATIVES={}
 for name,line in{
-a0="0x904F5A6D023F2080 i32,h,v3,b->",
-a3="0x14AA6AA9FA4BE224 i32->",
-a6="0xF467A691A6ACDFDF ->v3",
-a1="0xD81D29F467466460 u32,v3,v3,f32,b,i32->i32",
-a2="0x2802AEBAB1981F49 i32,b->",
-a4="0x89B028FBEAC52BA8 i32->b",
-a5="0x13D4BE90ACAD1FDA ->v3",
-a6="0xF467A691A6ACDFDF ->v3",
-a7="0xA7D6A859FDAD2D4A i32->v3",
-a8="0x3AC92C60BBEA0759 i32->b",
-a9="0x1B6BD1B0CCD7EE98 b,b,i32,b,b,i32->",
-aA="0x9EC7FF3778D6A435 i32,b->",
-aB="0x611B6219061182BE i32,v3,b->",
-aC="0x77262BD6D89991A6 i32,f32->",
-aD="0xF52878E69C20597E i32,v3,i32,b->",
-aE="0x3D4E6E6637D30DF7 ->i32",
-aF="0x6D40C881B2E5A6F3 b,b->",
-aG="0x04D21127C5AD3A60 i32,i32,i32,b->",
-aH="0xCCC0F63B0EA170A2 h,i32,v3,v3,i32,b,b,b,b,b->",
-aI="0x42E65B68B32C7387 buf->",
-aJ="0xD1F0E9882BD42914 h->b",
-aK="0x294E68AB82610485 h,b->",
-aL="0xF0BA562555D0522C h->b",
-aM="0x6C660BB25792A0F9 h,b->v3",
-aN="0xA44F6468DBED263F h->v3",
-aO="0x91D0AAF83DCF226A h->f32",
-aP="0x158C3F087DC97878 h->i32",
-aQ="0x92E8F3C3EA28A89F h,b->i32",
-aR="0x6DEF2C9A2589560C h->u64",
-aS="0x492847A4521D779D h->u32",
-aT="0x3CD34B701F635079 h,i32->v3",
-aU="0x5ACC207E04945AEF h->f32",
-aV="0x4F1ED7B7E7660CD7 h,v3->v3",
-aW="0xAD4630A3414E9FF6 h->b",
-aX="0x5C8A0210F5D85AB9 h->b",
-aY="0xD225B15A307E896E h->b",
-aZ="0xA03313B33C26950B h->b",
-b0="0x18AFB44582A4E077 h->b",
-b1="0xB88626548BB4610B h->",
-b2="0xE2618458F20896D4 h,i32,b->",
-b3="0xF7D1A79123E63D77 h,b,b->",
-b4="0xE9D4698BB68E2D07 buf->",
-b5="0x46F179E0F2F92ADD h,b->",
-b6="0xF6BAC47309907DF6 h,b,b,b->",
-b7="0xB7EC78A51FA7F137 h,b,b->",
-b8="0x53E25C7ADC65CCAE h,v3,b,b,b,f32->",
-b9="0x09931CBB0403BB8C h,b->",
-bA="0x5EF7C058F31248D7 h,b->",
-bB="0xBA3B9AE430D463F9 h,f32->",
-bC="0x742054EA53D89812 h,i32,h,b,b->",
-bD="0x3BD903475A3C78C9 h,b->",
-bE="0x7DDC3C721FC840F9 h,h,b->",
-bF="0x0121BBE16337CEB2 h,v3,i32,b->",
-bG="0x91692E90E3664484 h,v3->",
-bH="0x37B27ED0E86B4B03 h,b->",
-bI="0x18DF83E9A16B15F6 h->",
-bJ="0xF9ACE1E1A64A83B4 v3,f32,i32,i32->i32",
-bK="0x6256DACF8290A709 v3,i32,f32,b,b,f32->",
-bL="0x5BB297DD3B238BE7 h,f32,i32,i32->",
-bM="0x29CB6E04F1C0B50D ->",
-bN="0x953D811632D7B1D0 b->",
-bO="0xF206D80B2D261FB3 v3,i32,i32,i32,f32,f32->",
-bP="0x3374F13934AF2850 v3,buf,buf->b",
-bQ="0x6C1D4C2C58FAC6BD ->i32",
-bR="0xFD6FD4BF7921A605 v3,f32->",
-bS="0x359DC497784A6FA1 v3,f32->",
-bT="0x2F40D851A5AE175E b->",
-bU="0x3AB3C0C80248B363 f32->",
-bV="0xC9A1158E603136A2 b->",
-bW="0xDF6B189FEBC2F881 u32->",
-c9="0x3954A11BDFD4E440 ->b",
-bX="0xE51744387071BD00 b->",
-bY="0xA89B909E4BE89767 h->i32",
-bZ="0xA6086093FE83E4CE i32->b",
-c0="0xE7A37576779202C1 i32,u64,u32,u32,buf->b",
-c1="0x33E80177B03DA5B6 h,h,b->b",
-c2="0x5C09919CEC2DCB5D h->i32",
-c3="0x4023EC4D016F5443 u32,buf->b",
-c4="0xCCDFF9A55E50E9F7 b->i32",
-c5="0xEFAB646D8ED43960 i32->",
-c6="0xF05489EDD8A5D1D3 i32,i32->i32",
-c7="0x539FE756AA0D1C8A i32->i32",
-cA="0x3C0878C4D64CF2F8 ->v3",
-cB="0x15882A4EC477D569 v3,f32,u64->",
-cC="0xECE1B51627A201A3 ->",
-cD="0xAEF05F7FC9624A4D ->",
-cE="0x030EFF3E882056A7 ->i32",
-cF="0xEB31C3C7A18DFDD6 ->f32",
-cG="0x9CE61954D5D63565 v3,buf,buf->b",
-cH="0x2FAB58182347222A u64,buf,buf->",
-cW="0x469B4D7149A5CD26 i32->",
-cI="0xAF7AB7A9697D509F f32->",
-cJ="0x01F6A4A5A6E8B0E5 u32,b,b,b,f32,i32,b->",
-cK="0xA0A82DD5D52BBF6E f32->",
-cL="0x23FB56602FF3D27D f32->",
-cM="0xA117AF47CF2C2E11 ->",
-cN="0xB50C7619AE6B8700 h,i32->b",
-cO="0xAFA09F8BEEEE7FB7 i32->h",
-cP="0xBF98232BC004EAAC i32->h",
-cQ="0xE8C8E64C1A873751 i32->h",
-cR="0xFCB8DFE9665755DB h->b",
-cS="0x702229C7017811F7 i32,u64->b",
-cT="0x8D7FC24751107432 i32->",
-cU="0xE046A2B252AF148F i32,u32->b",
-cV="0xF3C87E2F9F2FF6B1 ->i32",
-cX="0xCC3E4B57B7CE42AB h,f32->",
-cY="0xF863094301664992 i32,u32,b->",
-cZ="0xACD84A9C13C36472 i32,u32->f32",
-d0="0x34DBCCABDC3002B3 v3,buf,buf,i32,f32,b->b",
-d1="0x5A5BA7E8701DD98A h->",
-d2="0x597BAD5A9A7A26AA h->",
-d3="0x255BC181638DF889 h->",
-d4="0xF011E5C26FC8F141 i32->h",
-d5="0x58807E9B3CC54789 v3,f32,b,b,buf,b,b,b,b->b",
-d6="0x4B18598A0E9D1ECC h->h",
-d7="0x9D26A0FB82422FB7 h->u32",
-d8="0xE5D157829F6B52FE h,b->h",
-d9="0xF06B837EB8A6338C ->",
-dA="0x0E3B205C046D5EFD h->b",
-dB="0xE2DA35F466854298 h,b,b,b->b",
-dC="0x9959D871B7A60E03 h,h->b",
-dD="0xFF5F4068312543A6 h->b",
-dE="0x8B7745B99260A055 h->b",
-dF="0xA7E3A4AAB81B1688 h->b",
-dG="0x32F80E5ECB9E97D7 h->b",
-dH="0x04EB943D128BFF80 h->",
-dI="0x9268240B607556B2 h,b->",
-dJ="0xFDB2AC92EFD1974D b->",
-dK="0xFBD03A3C4E6A0057 h,f32->",
-dL="0x35EFB1C358CE09F7 h,f32->",
-dM="0xF15B4D68212A50A5 h,f32->",
-dN="0x73011B1BBEFD387A h,f32->",
-dO="0xE2B62149851047A3 h,i32->",
-dP="0xAB9A0431D587E69F h,h,b->",
-dQ="0x9A24CE4A60CB7F01 h,h->",
-dR="0xE4B883B7859ACA96 h,i32->",
-dS="0xA95AB1D54ED7C88F h,b->",
-dT="0xC94D0257389DD3F2 h,i32->",
-dU="0xF86A1FE660886B8C h,i32,b->",
-dV="0x40BE3B9CE6EC01B3 h,i32,b->",
-dW="0x20E10293D13ADD21 f32->",
-dX="0x61E3F9C208A4F29D h,h,i32->",
-dY="0xF043FD1068E2C789 h,b->",
-dZ="0xBD882D146BFE0D2D h,f32->",
-e0="0x5AF5C62EF7A407F0 h,f32->",
-e1="0x7D62226D37F58B53 h,u32->",
-e2="0x5E3FC76785AA9EBC f32->",
-e4="0x213B0A1D34B279B2 h->",
-e3="0x61911F28A157AEF7 b,b,b->",
-e5="0xD4074D363491668F h,f32,i32,b->",
-e6="0x9B2B5774602469A3 h,i32->f32",
-e7="0x76405DE098A97F2F h,f32->",
-e8="0x7A276DB410A5C2DD h,f32->",
-e9="0xC5754B5BCBA36066 h,f32->",
-eA="0x1DF591DA54F2AAC0 f32->",
-eB="0x44C88ED01F49E127 h->",
-eC="0x6D738559B1B46693 h->",
-eD="0xF47CF152597E83EE i32,buf->b",
-eE="0x1D4867B52FB3052E ->i32",
-eF="0xF4F4E615D069188D ->h",
-eG="0x26A8372BB81C7A4F ->i32",
-eH="0xB41E31626C906982 i32->b",
-eI="0x6471F11FF69D8A77 ->h",
-eJ="0xD0E214F52A3E6759 h->",
-eK="0x76DA47ADCB9CF589 h,b->",
-eL="0x11DC91E6D75B42D3 i32->",
-eM="0xD9EE36D7A7D55161 i32,b,i32->",
-eO="0x3CDC5451252F7504 h,b->",
-eP="0x8C63A2329E25363C h,i32,f32,b,b->",
-eR="0xCB46515410D66217 h,i32->f32",
-eN="0x88C97E5E37D82C5F h,i32->",
-eQ="0x0AB768C90340657C i32,h,b,b,b->b",
-eS="0xF646A4510EBC893F i32,b->",
-eT="0xC450180DA3DD9F1F ->",
-c8="0xC6E004E4798B2EC7 h,b->",
-eU="0xAEF704E212175383 i32,buf,buf,buf,buf,b->u32",
-eV="0x5CE1AA79C886F927 v3,v3,i32,h,i32->i32",
-eW="0x1B6C104179335083 ->",
-eX="0x622A2E49ED7C4747 u64->b",
-eY="0x903D65451CCA559A f32->",
-eZ="0x9D5FCC36F5C8DF0E v3->",
-f0="0x9DB903CF05D701C5 u64->",
-f1="0x99BABF1DDA091077 v3,v3->",
-f2="0xD742B065B5269106 u64->",
-f3="0xE9500D321E10C3ED h,b,b->",
-f4="0x834CDF67555CB075 h,b,b->",
-f5="0x82CE26F7A3647B42 h,f32->",
-f6="0x827750982531E41C h,u32->",
-f7="0xF8453B7B0E991B7B h,h,u32,i32,i32,i32->",
-f8="0x14F2E77D95F8EDBA h,h,i32,f32,f32->",
-f9="0x865806EF0D154CE6 h,i32,h,i32,i32->",
-fA="0x126CE6A66E641EC1 h,i32->",
-fB="0xEDD6EAB0ADB4ABC9 h,u32,i32,b,u32,f32,b->",
-fC="0x9A6288581D5D55D0 h,h,v3,f32,i32,u32,i32,f32,f32->",
-fD="0x62CC82FFB7FEBD6A h,h,f32,u32,b->",
-fE="0x04EFA25D0FEF70FE h,v3,f32,i32,i32,f32,f32->",
-fF="0x8F49AC9944BF22DD h,i32->h",
-fG="0xC69FD0AC27EBDCDC h->f32",
-fH="0xCFD94ED0E00FF24B ->",
-fI="0xDEDA33888CCE42E0 u64->b",
-fJ="0x53852E42645E00E9 u64->b",
-fK="0x4393C2F18484220C h,b->b",
-fL="0x2B04D92D74EB602D h,b->",
-fM="0x7B979FB614C5499E h,b->",
-fN="0xC729E2B501205689 f32->",
-fO="0xB1C924780BB2BB92 b->",
-fP="0x817D5675EEA93911 b->",
-fQ="0x6F1E15F3E06E2BBB f32->",
-fR="0x0D73985FAA33551B h,f32->",
-fS="0x17EEABE3B407ECE5 h,b->",
-fT="0xAD41E5E73182066B h,f32->",
-fU="0x03D84ECC9F9C8B14 f32->",
-fV="0x116EA2F58A73CB9F h,f32->",
-fW="0xF8A2AA2669087595 h,i32->",
-fX="0xA4EE0DA55B00329B h,b->",
-fY="0x5B98DBEDAAF31C6D h,i32,b,b->",
-fZ="0x74B9AB107423A466 h,f32->",
-g0="0x562E51A9867EED7D h->",
-g1="0x60ED09180606D50B h,f32,b->",
-g2="0x9408EC238C9C66B2 h,b->",
-g3="0x588ADBCC60B33179 h,b->",
-g4="0xA8F21F3C1960BF50 h,b->",
-g5="0xFD75FA0D36FC7AA1 h,b->",
-g6="0x88638E3B8C6873BA h,i32->",
-g7="0x0A0EB658A09199B2 h,b->",
-g8="0x615133F0A0A1D4E4 h,f32->",
-g9="0xFE1F80AD8D9CCCDA h,b,i32,b->b",
-gA="0x119635536CC86D8E h,b->",
-gT="0x1B9107B9A2DDFF65 h,b->",
-gB="0xCAEF901A142F5B16 h,b->",
-gC="0xE96DF8FD94B93678 h,i32->",
-gD="0xFD8A04887C6EC83B h,b->",
-hR="0x0E6AB09603F21411 f32->",
-gE="0xF8D9720AB9633C40 h,u32,b->",
-gF="0x6641A3E95C5A9BCF h,u32->",
-gG="0xDDC1721536129101 ->",
-gH="0x668E1BDBC2DA5019 h,i32->b",
-gI="0x5F92584040AFFA8B h,u32->u32",
-gJ="0xAC7E989CA0303B7A u32->u32",
-gK="0xCAC43A3DF62352DD h->b",
-gL="0x2A3EF9B7C56C783A h,u32->b",
-gM="0x20040CD6E8318D64 h,f32->",
-gN="0xBAF45734DD937C4E h,u32->",
-gO="0x9B34CD75B2EA1B68 h,f32->",
-gP="0xF8608BD96BB7A1E7 h,f32->",
-gQ="0x330984446DA4D737 h,b->",
-gR="0x5500241FDEFFE663 f32->",
-gS="0x48E24B3273B0167D f32->",
-gU="0x066BB7701A1F08A3 h,i32,b->",
-gV="VISE::_ADD_CASH u32,i64->i64",
-gW="VISE::_BANK_DEBIT i64->i64",
-gX="0x5649534554435630 u32->b",
-gY="0x5649534554524F31 u64,v3,b->u32",
-gZ="VISE::_CREATE_PED u64,v3,f32->i32",
-h0="0x5649534554525031 u64,v3,f32->u32",
-h1="0x5649534554525831 u32->",
-h2="0x5649534554525231 u32->i32,h",
-h3="VISE::_CREATE_VEHICLE u64,v3,f32->i32",
-h4="0x5649534554525631 u64,v3,f32->u32",
-h5="VISE::_GET_OUTFIT_COLLECTION_ITEM i32,i32->u64",
-h6="0x5649534554435647 u32->f32",
-h7="VISE::_GET_VEHICLE_HANDLING_F32 h,u32->b,f32",
-h8="VISE::_GET_VEHICLE_MOD_KIT_GROUP_COUNT u32->i32",
-h9="VISE::_GET_VEHICLE_MOD_KIT_HASH h->u32",
-hA="VISE::_GET_VEHICLE_MOD_KIT_ITEM_COUNT u32,i32->i32",
-hB="VISE::_GET_VEHICLE_MOD_KIT_ITEM_HASH u32,i32,i32->u32",
-hC="VISE::_GIVE_ITEM_TO_PED h,u32,i32,i32->i32",
-hD="VISE::_IS_MISSION_ACTIVE ->b",
-hE="VISE::_LOAD_OUTFIT_COLLECTION i32->b",
-hF="VISE::_POOL_FIND_NEAREST i32,f32,f32,f32,f32,h->h",
-hG="VISE::_POOL_SNAPSHOT i32->i32",
-hH="VISE::_POOL_SNAPSHOT_AT i32,i32->h",
-hI="VISE::_RESET_VEHICLE_HANDLING h->b",
-hJ="0x5649534554435631 u32,f32->b",
-hK="VISE::_SET_VEHICLE_HANDLING_F32 h,u32,f32->b",
-hL="VISE::_SET_VEHICLE_PLATE_TEXT h,buf->b",
-hM="0x5649534557534E43 ->b",
-hN="0x5649534557534E53 f32->b",
-hO="0x5D9D3FC0230C96F5 v3,buf->b",
-hP="0x72311B09CC69CACF f32->",
-hQ="0x077EC09603F21411 i32,b->",
-hS="0x465FE2ABC5781BB4 h,buf,i32,b->b",
-hT="0x650F4A03C4C6F56C h,i32->h",
-hU="0x85DF36CC23E9EDD3 h,buf,u32->b",
-hV="0xAA86B93EC62DDFCE h,u32->i32",
-hW="0xCD94608B80152C74 h,u32->u32",
-hX="0x2BD74AAD0D65E791 h,u32->b",
-hY="0xAB6883F352096D4D h,u32,b,i32,b,b,i32->",
-hZ="0xEE189281A02E1E0F h,u32,i32,u32->",
-i8="0x494358BE0455E1F9 h,b->",
-i0="0x7EB4D8252084C7E1 h,buf->b",
-i1="0x70CEED7D1368EFE5 u32->u32",
-i2="0x12D191DEF700EF66 h->u32",
-i3="0x0BBE7D0D80981DB3 h,u32->b",
-i4="0x543FAA0BF5D54848 h->b",
-i5="0xEA2BB98924C11E6C h,i32->",
-i6="0x6E7EEB7AAE3C48EA h,buf,u32->i32",
-i7="0x097C22FBD51D88D4 h,u32->b",
+a0="0x5729033625EDA6F2 ->b",
+a1="0x904F5A6D023F2080 i32,h,v3,b->",
+a4="0x14AA6AA9FA4BE224 i32->",
+a7="0xF467A691A6ACDFDF ->v3",
+a2="0xD81D29F467466460 u32,v3,v3,f32,b,i32->i32",
+a3="0x2802AEBAB1981F49 i32,b->",
+a5="0x89B028FBEAC52BA8 i32->b",
+a6="0x13D4BE90ACAD1FDA ->v3",
+a7="0xF467A691A6ACDFDF ->v3",
+a8="0xA7D6A859FDAD2D4A i32->v3",
+a9="0x3AC92C60BBEA0759 i32->b",
+aA="0x1B6BD1B0CCD7EE98 b,b,i32,b,b,i32->",
+aB="0x9EC7FF3778D6A435 i32,b->",
+aC="0x611B6219061182BE i32,v3,b->",
+aD="0x77262BD6D89991A6 i32,f32->",
+aE="0xF52878E69C20597E i32,v3,i32,b->",
+aF="0x3D4E6E6637D30DF7 ->i32",
+aG="0x6D40C881B2E5A6F3 b,b->",
+aH="0x04D21127C5AD3A60 i32,i32,i32,b->",
+aI="0xCCC0F63B0EA170A2 h,i32,v3,v3,i32,b,b,b,b,b->",
+aJ="0x42E65B68B32C7387 buf->",
+aK="0xD1F0E9882BD42914 h->b",
+aL="0x294E68AB82610485 h,b->",
+aM="0xF0BA562555D0522C h->b",
+aN="0x6C660BB25792A0F9 h,b->v3",
+aO="0xA44F6468DBED263F h->v3",
+aP="0x91D0AAF83DCF226A h->f32",
+aQ="0x158C3F087DC97878 h->i32",
+aR="0x92E8F3C3EA28A89F h,b->i32",
+aS="0x6DEF2C9A2589560C h->u64",
+aT="0x492847A4521D779D h->u32",
+aU="0x3CD34B701F635079 h,i32->v3",
+aV="0x5ACC207E04945AEF h->f32",
+aW="0x4F1ED7B7E7660CD7 h,v3->v3",
+aX="0xAD4630A3414E9FF6 h->b",
+aY="0x5C8A0210F5D85AB9 h->b",
+aZ="0xD225B15A307E896E h->b",
+b0="0xA03313B33C26950B h->b",
+b1="0x18AFB44582A4E077 h->b",
+b2="0xB88626548BB4610B h->",
+b3="0xE2618458F20896D4 h,i32,b->",
+b4="0xF7D1A79123E63D77 h,b,b->",
+b5="0xE9D4698BB68E2D07 buf->",
+b6="0x46F179E0F2F92ADD h,b->",
+b7="0xF6BAC47309907DF6 h,b,b,b->",
+b8="0xB7EC78A51FA7F137 h,b,b->",
+b9="0x53E25C7ADC65CCAE h,v3,b,b,b,f32->",
+bA="0x09931CBB0403BB8C h,b->",
+bB="0x5EF7C058F31248D7 h,b->",
+bC="0xBA3B9AE430D463F9 h,f32->",
+bD="0x742054EA53D89812 h,i32,h,b,b->",
+bE="0x3BD903475A3C78C9 h,b->",
+bF="0x7DDC3C721FC840F9 h,h,b->",
+bG="0x0121BBE16337CEB2 h,v3,i32,b->",
+bH="0x91692E90E3664484 h,v3->",
+bI="0x37B27ED0E86B4B03 h,b->",
+bJ="0x18DF83E9A16B15F6 h->",
+bK="0xF9ACE1E1A64A83B4 v3,f32,i32,i32->i32",
+bL="0x6256DACF8290A709 v3,i32,f32,b,b,f32->",
+bM="0x5BB297DD3B238BE7 h,f32,i32,i32->",
+bN="0x29CB6E04F1C0B50D ->",
+bO="0x953D811632D7B1D0 b->",
+bP="0xF206D80B2D261FB3 v3,i32,i32,i32,f32,f32->",
+bQ="0x3374F13934AF2850 v3,buf,buf->b",
+bR="0x6C1D4C2C58FAC6BD ->i32",
+bS="0xFD6FD4BF7921A605 v3,f32->",
+bT="0x359DC497784A6FA1 v3,f32->",
+bU="0x2F40D851A5AE175E b->",
+bV="0x3AB3C0C80248B363 f32->",
+bW="0xC9A1158E603136A2 b->",
+bX="0xDF6B189FEBC2F881 u32->",
+cA="0x3954A11BDFD4E440 ->b",
+bY="0xE51744387071BD00 b->",
+bZ="0xA89B909E4BE89767 h->i32",
+c0="0xA6086093FE83E4CE i32->b",
+c1="0xE7A37576779202C1 i32,u64,u32,u32,buf->b",
+c2="0x33E80177B03DA5B6 h,h,b->b",
+c3="0x5C09919CEC2DCB5D h->i32",
+c4="0x4023EC4D016F5443 u32,buf->b",
+c5="0xCCDFF9A55E50E9F7 b->i32",
+c6="0xEFAB646D8ED43960 i32->",
+c7="0xF05489EDD8A5D1D3 i32,i32->i32",
+c8="0x539FE756AA0D1C8A i32->i32",
+cB="0x3C0878C4D64CF2F8 ->v3",
+cC="0x15882A4EC477D569 v3,f32,u64->",
+cD="0xECE1B51627A201A3 ->",
+cE="0xAEF05F7FC9624A4D ->",
+cF="0x030EFF3E882056A7 ->i32",
+cG="0xEB31C3C7A18DFDD6 ->f32",
+cH="0x9CE61954D5D63565 v3,buf,buf->b",
+cI="0x2FAB58182347222A u64,buf,buf->",
+cX="0x469B4D7149A5CD26 i32->",
+cJ="0xAF7AB7A9697D509F f32->",
+cK="0x01F6A4A5A6E8B0E5 u32,b,b,b,f32,i32,b->",
+cL="0xA0A82DD5D52BBF6E f32->",
+cM="0x23FB56602FF3D27D f32->",
+cN="0xA117AF47CF2C2E11 ->",
+cO="0xB50C7619AE6B8700 h,i32->b",
+cP="0xAFA09F8BEEEE7FB7 i32->h",
+cQ="0xBF98232BC004EAAC i32->h",
+cR="0xE8C8E64C1A873751 i32->h",
+cS="0xFCB8DFE9665755DB h->b",
+cT="0x702229C7017811F7 i32,u64->b",
+cU="0x8D7FC24751107432 i32->",
+cV="0xE046A2B252AF148F i32,u32->b",
+cW="0xF3C87E2F9F2FF6B1 ->i32",
+cY="0xCC3E4B57B7CE42AB h,f32->",
+cZ="0xF863094301664992 i32,u32,b->",
+d0="0xACD84A9C13C36472 i32,u32->f32",
+d1="0x34DBCCABDC3002B3 v3,buf,buf,i32,f32,b->b",
+d2="0x5A5BA7E8701DD98A h->",
+d3="0x597BAD5A9A7A26AA h->",
+d4="0x255BC181638DF889 h->",
+d5="0xF011E5C26FC8F141 i32->h",
+d6="0x58807E9B3CC54789 v3,f32,b,b,buf,b,b,b,b->b",
+d7="0x4B18598A0E9D1ECC h->h",
+d8="0x9D26A0FB82422FB7 h->u32",
+d9="0xE5D157829F6B52FE h,b->h",
+dA="0xF06B837EB8A6338C ->",
+dB="0x0E3B205C046D5EFD h->b",
+dC="0xE2DA35F466854298 h,b,b,b->b",
+dD="0x9959D871B7A60E03 h,h->b",
+dE="0xFF5F4068312543A6 h->b",
+dF="0x8B7745B99260A055 h->b",
+dG="0xA7E3A4AAB81B1688 h->b",
+dH="0x32F80E5ECB9E97D7 h->b",
+dI="0x124601077D955A79 h->b",
+dJ="0x04EB943D128BFF80 h->",
+dK="0x9268240B607556B2 h,b->",
+dL="0xFDB2AC92EFD1974D b->",
+dM="0xFBD03A3C4E6A0057 h,f32->",
+dN="0x35EFB1C358CE09F7 h,f32->",
+dO="0xF15B4D68212A50A5 h,f32->",
+dP="0x73011B1BBEFD387A h,f32->",
+dQ="0xE2B62149851047A3 h,i32->",
+dR="0xAB9A0431D587E69F h,h,b->",
+dS="0x9A24CE4A60CB7F01 h,h->",
+dT="0xE4B883B7859ACA96 h,i32->",
+dU="0xA95AB1D54ED7C88F h,b->",
+dV="0xC94D0257389DD3F2 h,i32->",
+dW="0xF86A1FE660886B8C h,i32,b->",
+dX="0x40BE3B9CE6EC01B3 h,i32,b->",
+dY="0x20E10293D13ADD21 f32->",
+dZ="0x61E3F9C208A4F29D h,h,i32->",
+e0="0xF043FD1068E2C789 h,b->",
+e1="0xBD882D146BFE0D2D h,f32->",
+e2="0x5AF5C62EF7A407F0 h,f32->",
+e3="0x7D62226D37F58B53 h,u32->",
+e4="0x5E3FC76785AA9EBC f32->",
+e6="0x213B0A1D34B279B2 h->",
+e5="0x61911F28A157AEF7 b,b,b->",
+e7="0xD4074D363491668F h,f32,i32,b->",
+e8="0x9B2B5774602469A3 h,i32->f32",
+e9="0x76405DE098A97F2F h,f32->",
+eA="0x7A276DB410A5C2DD h,f32->",
+eB="0xC5754B5BCBA36066 h,f32->",
+eC="0x1DF591DA54F2AAC0 f32->",
+eD="0x44C88ED01F49E127 h->",
+eE="0x6D738559B1B46693 h->",
+eF="0xF47CF152597E83EE i32,buf->b",
+eG="0x1D4867B52FB3052E ->i32",
+eH="0xF4F4E615D069188D ->h",
+eI="0x26A8372BB81C7A4F ->i32",
+eJ="0xB41E31626C906982 i32->b",
+eK="0x6471F11FF69D8A77 ->h",
+eL="0xD0E214F52A3E6759 h->",
+eM="0x76DA47ADCB9CF589 h,b->",
+eN="0x11DC91E6D75B42D3 i32->",
+eO="0xD9EE36D7A7D55161 i32,b,i32->",
+eQ="0x3CDC5451252F7504 h,b->",
+eR="0x8C63A2329E25363C h,i32,f32,b,b->",
+eT="0xCB46515410D66217 h,i32->f32",
+eP="0x88C97E5E37D82C5F h,i32->",
+eS="0x0AB768C90340657C i32,h,b,b,b->b",
+eU="0xF646A4510EBC893F i32,b->",
+eV="0xC450180DA3DD9F1F ->",
+c9="0xC6E004E4798B2EC7 h,b->",
+eW="0xAEF704E212175383 i32,buf,buf,buf,buf,b->u32",
+eX="0x5CE1AA79C886F927 v3,v3,i32,h,i32->i32",
+eY="0x1B6C104179335083 ->",
+eZ="0x622A2E49ED7C4747 u64->b",
+f0="0x903D65451CCA559A f32->",
+f1="0x9D5FCC36F5C8DF0E v3->",
+f2="0x9DB903CF05D701C5 u64->",
+f3="0x99BABF1DDA091077 v3,v3->",
+f4="0xD742B065B5269106 u64->",
+f5="0xE9500D321E10C3ED h,b,b->",
+f6="0x834CDF67555CB075 h,b,b->",
+f7="0x82CE26F7A3647B42 h,f32->",
+f8="0x827750982531E41C h,u32->",
+f9="0xF8453B7B0E991B7B h,h,u32,i32,i32,i32->",
+fA="0x14F2E77D95F8EDBA h,h,i32,f32,f32->",
+fB="0x865806EF0D154CE6 h,i32,h,i32,i32->",
+fC="0x126CE6A66E641EC1 h,i32->",
+fD="0xEDD6EAB0ADB4ABC9 h,u32,i32,b,u32,f32,b->",
+fE="0x9A6288581D5D55D0 h,h,v3,f32,i32,u32,i32,f32,f32->",
+fF="0x62CC82FFB7FEBD6A h,h,f32,u32,b->",
+fG="0x04EFA25D0FEF70FE h,v3,f32,i32,i32,f32,f32->",
+fH="0x8F49AC9944BF22DD h,i32->h",
+fI="0xC69FD0AC27EBDCDC h->f32",
+fJ="0xCFD94ED0E00FF24B ->",
+fK="0xDEDA33888CCE42E0 u64->b",
+fL="0x53852E42645E00E9 u64->b",
+fM="0x4393C2F18484220C h,b->b",
+fN="0x2B04D92D74EB602D h,b->",
+fO="0x7B979FB614C5499E h,b->",
+fP="0xC729E2B501205689 f32->",
+fQ="0xB1C924780BB2BB92 b->",
+fR="0x817D5675EEA93911 b->",
+fS="0x6F1E15F3E06E2BBB f32->",
+fT="0x0D73985FAA33551B h,f32->",
+fU="0x17EEABE3B407ECE5 h,b->",
+fV="0xAD41E5E73182066B h,f32->",
+fW="0x03D84ECC9F9C8B14 f32->",
+fX="0x116EA2F58A73CB9F h,f32->",
+fY="0xF8A2AA2669087595 h,i32->",
+fZ="0xA4EE0DA55B00329B h,b->",
+g0="0x5B98DBEDAAF31C6D h,i32,b,b->",
+g1="0x74B9AB107423A466 h,f32->",
+g2="0x562E51A9867EED7D h->",
+g3="0x60ED09180606D50B h,f32,b->",
+g4="0x9408EC238C9C66B2 h,b->",
+g5="0x588ADBCC60B33179 h,b->",
+g6="0xA8F21F3C1960BF50 h,b->",
+g7="0xFD75FA0D36FC7AA1 h,b->",
+g8="0x88638E3B8C6873BA h,i32->",
+g9="0x0A0EB658A09199B2 h,b->",
+gA="0x615133F0A0A1D4E4 h,f32->",
+gB="0xFE1F80AD8D9CCCDA h,b,i32,b->b",
+gC="0x119635536CC86D8E h,b->",
+gV="0x1B9107B9A2DDFF65 h,b->",
+gD="0xCAEF901A142F5B16 h,b->",
+gE="0xE96DF8FD94B93678 h,i32->",
+gF="0xFD8A04887C6EC83B h,b->",
+hT="0x0E6AB09603F21411 f32->",
+gG="0xF8D9720AB9633C40 h,u32,b->",
+gH="0x6641A3E95C5A9BCF h,u32->",
+gI="0xDDC1721536129101 ->",
+gJ="0x668E1BDBC2DA5019 h,i32->b",
+gK="0x5F92584040AFFA8B h,u32->u32",
+gL="0xAC7E989CA0303B7A u32->u32",
+gM="0xCAC43A3DF62352DD h->b",
+gN="0x2A3EF9B7C56C783A h,u32->b",
+gO="0x20040CD6E8318D64 h,f32->",
+gP="0xBAF45734DD937C4E h,u32->",
+gQ="0x9B34CD75B2EA1B68 h,f32->",
+gR="0xF8608BD96BB7A1E7 h,f32->",
+gS="0x330984446DA4D737 h,b->",
+gT="0x5500241FDEFFE663 f32->",
+gU="0x48E24B3273B0167D f32->",
+gW="0x066BB7701A1F08A3 h,i32,b->",
+gX="VISE::_ADD_CASH u32,i64->i64",
+gY="VISE::_BANK_DEBIT i64->i64",
+gZ="0x5649534554435630 u32->b",
+h0="0x5649534554524F31 u64,v3,b->u32",
+h1="VISE::_CREATE_PED u64,v3,f32->i32",
+h2="0x5649534554525031 u64,v3,f32->u32",
+h3="0x5649534554525831 u32->",
+h4="0x5649534554525231 u32->i32,h",
+h5="VISE::_CREATE_VEHICLE u64,v3,f32->i32",
+h6="0x5649534554525631 u64,v3,f32->u32",
+h7="VISE::_GET_OUTFIT_COLLECTION_ITEM i32,i32->u64",
+h8="0x5649534554435647 u32->f32",
+h9="VISE::_GET_VEHICLE_HANDLING_F32 h,u32->b,f32",
+hA="VISE::_GET_VEHICLE_MOD_KIT_GROUP_COUNT u32->i32",
+hB="VISE::_GET_VEHICLE_MOD_KIT_HASH h->u32",
+hC="VISE::_GET_VEHICLE_MOD_KIT_ITEM_COUNT u32,i32->i32",
+hD="VISE::_GET_VEHICLE_MOD_KIT_ITEM_HASH u32,i32,i32->u32",
+hE="VISE::_GIVE_ITEM_TO_PED h,u32,i32,i32->i32",
+hF="VISE::_IS_MISSION_ACTIVE ->b",
+hG="VISE::_LOAD_OUTFIT_COLLECTION i32->b",
+hH="VISE::_POOL_FIND_NEAREST i32,f32,f32,f32,f32,h->h",
+hI="VISE::_POOL_SNAPSHOT i32->i32",
+hJ="VISE::_POOL_SNAPSHOT_AT i32,i32->h",
+hK="VISE::_RESET_VEHICLE_HANDLING h->b",
+hL="0x5649534554435631 u32,f32->b",
+hM="VISE::_SET_VEHICLE_HANDLING_F32 h,u32,f32->b",
+hN="VISE::_SET_VEHICLE_PLATE_TEXT h,buf->b",
+hO="0x5649534557534E43 ->b",
+hP="0x5649534557534E53 f32->b",
+hQ="0x5D9D3FC0230C96F5 v3,buf->b",
+hR="0x72311B09CC69CACF f32->",
+hS="0x077EC09603F21411 i32,b->",
+hU="0x465FE2ABC5781BB4 h,buf,i32,b->b",
+hV="0x650F4A03C4C6F56C h,i32->h",
+hW="0x85DF36CC23E9EDD3 h,buf,u32->b",
+hX="0xAA86B93EC62DDFCE h,u32->i32",
+hY="0xCD94608B80152C74 h,u32->u32",
+hZ="0x2BD74AAD0D65E791 h,u32->b",
+i0="0xAB6883F352096D4D h,u32,b,i32,b,b,i32->",
+i1="0xEE189281A02E1E0F h,u32,i32,u32->",
+iA="0x494358BE0455E1F9 h,b->",
+i2="0x7EB4D8252084C7E1 h,buf->b",
+i3="0x70CEED7D1368EFE5 u32->u32",
+i4="0x12D191DEF700EF66 h->u32",
+i5="0x0BBE7D0D80981DB3 h,u32->b",
+i6="0x543FAA0BF5D54848 h->b",
+i7="0xEA2BB98924C11E6C h,i32->",
+i8="0x6E7EEB7AAE3C48EA h,buf,u32->i32",
+i9="0x097C22FBD51D88D4 h,u32->b",
 }do
 local id,sig=string.match(line,"^(%S+) (%S+)$")
 local a,ret=string.match(sig,"^(.*)%->(.*)$")
@@ -709,18 +711,18 @@ for _,name in{
 "INPUT_VEH_ACCELERATE","INPUT_VEH_BRAKE","INPUT_VEH_MOVE_LR","INPUT_VEH_MOVE_UD","INPUT_VEH_HANDBRAKE",
 }do table.insert(BLOCK_TYPING,vise.joaat(name))end
 local function block(list)
-for _,control in list do N("cY",0,control,true)end
+for _,control in list do N("cZ",0,control,true)end
 end
 local GAS,BRAKE,SPRINT=vise.joaat("INPUT_VEH_ACCELERATE"),vise.joaat("INPUT_VEH_BRAKE"),vise.joaat("INPUT_SPRINT")
 local function lockKeys()
 block(BLOCK)
 for _,control in MENU_PADS do
-N("cY",0,control,true)
-N("cY",2,control,true)
+N("cZ",0,control,true)
+N("cZ",2,control,true)
 end
-if not input.is_down("W")then N("cY",0,GAS,true)end
-if not input.is_down("S")then N("cY",0,BRAKE,true)end
-if not input.is_down("SHIFT")then N("cY",0,SPRINT,true)end
+if not input.is_down("W")then N("cZ",0,GAS,true)end
+if not input.is_down("S")then N("cZ",0,BRAKE,true)end
+if not input.is_down("SHIFT")then N("cZ",0,SPRINT,true)end
 end
 local function quiet()
 if menu.open or ask then
@@ -1101,7 +1103,7 @@ end
 end
 big(x+24*s,y+29*s,"NEON",33*s,{0.25,0.05,0.3},0,1,0.17)
 big(x+21*s,y+26*s,"NEON",33*s,WHITE,0,1,0.17)
-write(x+22*s,y+66*s,"TRAINER  3.4",15*s,WHITE,1)
+write(x+22*s,y+66*s,"TRAINER  3.5",15*s,WHITE,1)
 end
 local function keycap(x,y,key,text,s)
 local w=(12+#key*8)*s
@@ -1302,7 +1304,7 @@ end
 write(x+w - 20*s,ky,"Raicoon",13*s,MAIN,2,2)
 local rw=ui.measure_text_px("Raicoon",13*s,2)
 write(x+w - 25*s -(if rw>0 then rw else 54*s),ky,"erstellt von",13*s,GREY,0,2)
-write(x+20*s,ky,"NEON Trainer 3.4",13*s,GREY,0,0,0.7)
+write(x+20*s,ky,"NEON Trainer 3.5",13*s,GREY,0,0,0.7)
 fade=1
 end
 local SPEEDO={}
@@ -1533,7 +1535,7 @@ local kind=kinds[name]
 if kind then return vise.mm3_64(name),kind end
 return nil
 end
-function vh.model_key(e)return N("aR",e)end
+function vh.model_key(e)return N("aS",e)end
 function vh.model_name(key)
 if not byKey then
 byKey={}
@@ -1543,35 +1545,35 @@ return byKey[key]
 end
 local function forget()byKey=nil end
 local function load(key,stop)
-N("f0",key)
+N("f2",key)
 for _=1,80 do
-if N("eX",key)then return true end
+if N("eZ",key)then return true end
 if stop and stop()then break end
 WAIT(100)
 end
-N("f2",key)
+N("f4",key)
 return false
 end
 vh.look={ok=false,next=0}
 function vh.near(at,radius,kind)
 local found={}
-local set=N("c4",true)
+local set=N("c5",true)
 if set then
-N("bJ",at,radius,set,kind+1)
-for i=0,math.min(N("c7",set)or 0,200)- 1 do
-local item=N("c6",i,set)
-local e=if kind==1 then N("cQ",item)else N("cP",item)
+N("bK",at,radius,set,kind+1)
+for i=0,math.min(N("c8",set)or 0,200)- 1 do
+local item=N("c7",i,set)
+local e=if kind==1 then N("cR",item)else N("cQ",item)
 if e then table.insert(found,e)end
 end
-N("c5",set)
+N("c6",set)
 end
 if #found>0 then
 if not vh.look.ok then vise.log("NEON Trainer: Umkreis geht, " .. #found .. " gefunden")end
 vh.look.ok=true
 elseif not vh.look.ok and now>=vh.look.next then
 vh.look.next=now+15000
-for i=0,math.min(N("hG",kind)or 0,220)- 1 do
-local e=N("hH",kind,i)
+for i=0,math.min(N("hI",kind)or 0,220)- 1 do
+local e=N("hJ",kind,i)
 if e then table.insert(found,e)end
 end
 if #found>0 then vise.log("NEON Trainer: Umkreis geht nicht, nehme die langsame Liste")end
@@ -1581,7 +1583,7 @@ end
 local function carsNear(at,radius,key)
 local found={}
 for _,v in vh.near(at,radius,1)do
-if N("aJ",v)and vh.model_key(v)==key then found[v]=true end
+if N("aK",v)and vh.model_key(v)==key then found[v]=true end
 end
 return found
 end
@@ -1597,28 +1599,28 @@ end
 if id==0 then return nil,true end
 for _=1,160 do
 WAIT(25)
-local state,e=N("h2",id)
+local state,e=N("h4",id)
 if state~=1 then
-N("h1",id)
+N("h3",id)
 if state==2 and e then vh.own[e]=true end
 return if state==2 then e else nil,true
 end
 end
-N("h1",id)
+N("h3",id)
 return nil,true
 end
 function vh.spawn_vehicle(key,at,heading,stop)
 if not load(key,stop)then return nil end
 at={x=at.x,y=at.y,z=at.z+0.5}
-local new,able=tracked("h4",key,at,heading)
+local new,able=tracked("h6",key,at,heading)
 if able then
-N("f2",key)
-if new then N("b3",new,true,true)end
+N("f4",key)
+if new then N("b4",new,true,true)end
 return new,false
 end
 local before,made=carsNear(at,25,key),nil
 for _=1,40 do
-local taken=N("h3",key,at,heading)
+local taken=N("h5",key,at,heading)
 if taken==1 then made=true end
 if taken~=0 then break end
 WAIT(50)
@@ -1633,35 +1635,35 @@ end
 if car then break end
 end
 end
-N("f2",key)
-if car then N("b3",car,true,true)end
+N("f4",key)
+if car then N("b4",car,true,true)end
 return car,made
 end
 local mine_peds={}
 local function closestPed(at,radius)
 local out=buffer.create(16)
-if N("d5",at,radius,true,true,out,false,false,false,false)then
+if N("d6",at,radius,true,true,out,false,false,false,false)then
 local ped=buffer.readstring(out,0,16)
 if vise.native.handle_valid(ped)then return ped end
 end
 return nil
 end
 function vh.spawn_ped(key,at,heading)
-local new,able=tracked("h0",key,at,heading)
+local new,able=tracked("h2",key,at,heading)
 if able then
 if new then
 mine_peds[new]=true
-N("b3",new,true,true)
+N("b4",new,true,true)
 end
 return new
 end
-if N("gZ",key,at,heading)~=1 then return nil end
+if N("h1",key,at,heading)~=1 then return nil end
 for _=1,60 do
 WAIT(100)
 local ped=closestPed(at,3.0)
-if ped and not mine_peds[ped] and ped~=N("eI")and vh.model_key(ped)==key then
+if ped and not mine_peds[ped] and ped~=N("eK")and vh.model_key(ped)==key then
 mine_peds[ped]=true
-N("b3",ped,true,true)
+N("b4",ped,true,true)
 return ped
 end
 end
@@ -1669,21 +1671,21 @@ return nil
 end
 local gone={}
 function vh.delete_entity(e)
-if not e or gone[e] or not N("aJ",e)then return false end
-local me=N("eI")
-if e==me or e==N("d8",me,false)then return false end
+if not e or gone[e] or not N("aK",e)then return false end
+local me=N("eK")
+if e==me or e==N("d9",me,false)then return false end
 gone[e]=true
-N("b3",e,true,true)
+N("b4",e,true,true)
 local b=handleBuffer(e)
-N("aI",b)
+N("aJ",b)
 if buffer.readstring(b,0,16)~=ZERO then
-N("bH",e,false)
-N("b6",e,false,false,false)
-N("bI",e)
+N("bI",e,false)
+N("b7",e,false,false,false)
+N("bJ",e)
 end
 return true
 end
-function vh.give_weapon(ped,hash,fit)return N("hC",ped,hash,1,fit or 2)==1 end
+function vh.give_weapon(ped,hash,fit)return N("hE",ped,hash,1,fit or 2)==1 end
 local S={
 god=false,never=false,police=false,ignore=false,ragdoll=false,invisible=false,stamina=false,
 run=1,jump=false,ammo=false,explosive=false,onehit=false,carGod=false,carFix=false,power=1,
@@ -1704,14 +1706,14 @@ local SPEED={1.0,0.75,0.5,0.25,0.1}
 for key,list in pairs({run=RUN,power=POWER,traffic=DENSITY,people=DENSITY})do
 if not list[S[key]] then S[key]=(key=="run" or key=="power")and 1 or 3 end
 end
-local function me()return N("eI")end
-local function car()return N("d8",me(),false)end
-local function there(e)return e~=nil and not gone[e] and N("aJ",e)end
-local function alive(e)return there(e)and not N("b0",e)end
-local function where(e)return N("aM",e,true)end
-local function ahead(x,y)return N("aV",me(),{x=x,y=y,z=0})end
-local function facing()return N("aO",me())end
-local function put(e,p)N("b8",e,p,false,false,false,0.0)end
+local function me()return N("eK")end
+local function car()return N("d9",me(),false)end
+local function there(e)return e~=nil and not gone[e] and N("aK",e)end
+local function alive(e)return there(e)and not N("b1",e)end
+local function where(e)return N("aN",e,true)end
+local function ahead(x,y)return N("aW",me(),{x=x,y=y,z=0})end
+local function facing()return N("aP",me())end
+local function put(e,p)N("b9",e,p,false,false,false,0.0)end
 local function distance(a,b)return math.sqrt((a.x - b.x)^ 2+(a.y - b.y)^ 2+(a.z - b.z)^ 2)end
 local function nice(name)return(name:gsub("_"," "):gsub("^%l",string.upper))end
 local function inCar(f)
@@ -1723,36 +1725,36 @@ end
 end
 local function aimedAt()
 local out=buffer.create(16)
-if N("eD",N("eG"),out)then
+if N("eF",N("eI"),out)then
 local e=buffer.readstring(out,0,16)
 if e~=ZERO and there(e)then return e end
 end
 return nil
 end
 local maxStars
-local function clearStars()N("eC",me())end
+local function clearStars()N("eE",me())end
 local OFF={
 god=function()
-N("bD",me(),false)
-N("b5",me(),true)
+N("bE",me(),false)
+N("b6",me(),true)
 end,
 never=function()
-N("c8",me(),false)
-N("eL",maxStars or 5)
+N("c9",me(),false)
+N("eN",maxStars or 5)
 end,
-police=function()N("eO",me(),false)end,
-ignore=function()N("eK",me(),false)end,
-ragdoll=function()N("dS",me(),true)end,
-invisible=function()N("bH",me(),true)end,
-ammo=function()N("i8",me(),false)end,
-noCops=function()N("dJ",true)end,
+police=function()N("eQ",me(),false)end,
+ignore=function()N("eM",me(),false)end,
+ragdoll=function()N("dU",me(),true)end,
+invisible=function()N("bI",me(),true)end,
+ammo=function()N("iA",me(),false)end,
+noCops=function()N("dL",true)end,
 }
 local godCar
 function OFF.carGod()
 if there(godCar)then
-N("bD",godCar,false)
-N("fS",godCar,true)
-N("gB",godCar,true)
+N("bE",godCar,false)
+N("fU",godCar,true)
+N("gD",godCar,true)
 end
 godCar=nil
 end
@@ -1795,42 +1797,42 @@ end
 end
 local More={}
 local function heal()
-N("bC",me(),N("aQ",me(),false),nil,false,false)
-N("e7",me(),100.0)
+N("bD",me(),N("aR",me(),false),nil,false,false)
+N("e9",me(),100.0)
 end
-local function fillFocus()N("eP",me(),0,100.0,true,false)end
+local function fillFocus()N("eR",me(),0,100.0,true,false)end
 local function fillArmour()
 local p=me()
 for zone=0,5 do
-local most=N("e6",p,zone)
-N("e5",p,most>0 and most or 100.0,zone,false)
+local most=N("e8",p,zone)
+N("e7",p,most>0 and most or 100.0,zone,false)
 end
 end
 local function cleanUp()
-N("d1",me())
 N("d2",me())
 N("d3",me())
+N("d4",me())
 end
 local FLAG={belt=6,drowns=211,stamina=540}
 local tireless
 local function setTireless(ped,on)
-N("dV",ped,FLAG.stamina,on)
-N("e8",ped,on and 0.0 or 1.0)
-N("e9",ped,on and 10.0 or 1.0)
+N("dX",ped,FLAG.stamina,on)
+N("eA",ped,on and 0.0 or 1.0)
+N("eB",ped,on and 10.0 or 1.0)
 end
 function OFF.stamina()
 if there(tireless)then setTireless(tireless,false)end
 tireless=nil
 end
 function OFF.breath()
-N("eS",0,false)
-N("dV",me(),FLAG.drowns,true)
+N("eU",0,false)
+N("dX",me(),FLAG.drowns,true)
 end
 function OFF.belt()
-N("dV",me(),FLAG.belt,false)
-N("dR",me(),0)
+N("dX",me(),FLAG.belt,false)
+N("dT",me(),0)
 end
-function OFF.indoors()N("e4",me())end
+function OFF.indoors()N("e6",me())end
 local AIMSLOW={1.0,0.5,0.3,0.15}
 if not AIMSLOW[S.aimslow] then S.aimslow=1 end
 local function buildPlayer()
@@ -1850,7 +1852,7 @@ pick(p,"Zeitlupe beim Zielen",{"Aus","Leicht","Stark","Extrem"},"aimslow")
 switch(p,"Endlos Luft unter Wasser","breath")
 p:head("Bewegung")
 pick(p,"Lauftempo",{"Normal","x1.15","x1.25","x1.5","x2"},"run",function(i)
-if i==1 then N("e0",me(),1.0)end
+if i==1 then N("e2",me(),1.0)end
 end)
 switch(p,"Supersprung","jump")
 switch(p,"Drinnen rennen","indoors")
@@ -1863,7 +1865,7 @@ for stars=1,5 do
 p:action("Fahndung auf " .. stars ..(stars==1 and " Stern" or " Sterne"),function()
 if S.never then return note("Schalte erst \"Nie gesucht\" aus")end
 clearStars()
-N("eN",me(),stars)
+N("eP",me(),stars)
 end)
 end
 switch(p,"Polizei ignoriert mich","police")
@@ -1889,7 +1891,7 @@ local LONG,HAND={},{}
 for i=1,9 do
 for _,w in ipairs(D.weapons[i])do table.insert(i<=2 and HAND or LONG,w[2])end
 end
-local function carries(w)return N("hX",me(),w)end
+local function carries(w)return N("hZ",me(),w)end
 local function wait_(w)
 for _=1,16 do
 if carries(w)then return true end
@@ -1898,14 +1900,14 @@ end
 return carries(w)
 end
 local function clearRecord(w)
-local inv=N("c2",me())
+local inv=N("c3",me())
 if not inv or inv==0 or inv==-1 then return false end
 local found=false
 for _=1,4 do
 local guid=buffer.create(32)
-if carries(w)or not N("c0",inv,0,w,0xA1212100,guid)then break end
+if carries(w)or not N("c1",inv,0,w,0xA1212100,guid)then break end
 if buffer.readu32(guid,0)==0 and buffer.readu32(guid,4)==0 and buffer.readu32(guid,8)==0 and buffer.readu32(guid,12)==0 then break end
-N("i6",me(),guid,0x8F86DE4F)
+N("i8",me(),guid,0x8F86DE4F)
 found=true
 WAIT(300)
 end
@@ -1913,17 +1915,17 @@ return found
 end
 function Gun.fill(w)
 local p=me()
-local kind=N("hW",p,w)
-if not kind or kind==0 then kind=N("i1",w)end
+local kind=N("hY",p,w)
+if not kind or kind==0 then kind=N("i3",w)end
 if not kind or kind==0 then return false end
 local out=buffer.create(16)
-local most=N("hU",p,out,w)and buffer.readi32(out,0)or 0
+local most=N("hW",p,out,w)and buffer.readi32(out,0)or 0
 if most<=0 then most=9999 end
-local before=N("hV",p,kind)or 0
-N("hZ",p,kind,most,0xE5191663)
+local before=N("hX",p,kind)or 0
+N("i1",p,kind,most,0xE5191663)
 if before<most then
 WAIT(150)
-if(N("hV",p,kind)or 0)<=before then N("hZ",p,kind,most,0)end
+if(N("hX",p,kind)or 0)<=before then N("i1",p,kind,most,0)end
 end
 vise.log(string.format("NEON Trainer: Munition %08X für %08X: %d von %d",kind,w,before,most))
 return true
@@ -1945,7 +1947,7 @@ vise.log(string.format("NEON Trainer: Waffe %08X kam nicht an",w))
 return false
 end
 Gun.fill(w)
-if inHand then N("hY",me(),w,true,0,false,false,0)end
+if inHand then N("i0",me(),w,true,0,false,false,0)end
 return true
 end
 local function room(list,kind,class)
@@ -1961,7 +1963,7 @@ missing+=1
 end
 end
 if others==0 or missing+kept+others<=2 or missing==0 then return end
-N("i5",me(),class)
+N("i7",me(),class)
 WAIT(300)
 end
 end
@@ -1976,7 +1978,7 @@ end
 for _,w in ipairs(list)do
 if carries(w)then
 got+=1
-if got==1 then N("hY",me(),w,true,0,false,false,0)end
+if got==1 then N("i0",me(),w,true,0,false,false,0)end
 end
 end
 note(string.format(got>0 and "%s: %d von %d Waffen, Munition voll" or "%s: Das Spiel gibt die Waffen gerade nicht her",what,got,#list))
@@ -1989,7 +1991,7 @@ if carries(w[2])and Gun.fill(w[2])then n+=1 end
 end
 WAIT(0)
 end
-local full=N("i4",me())
+local full=N("i6",me())
 if n==0 and not full then return note("Du trägst keine Waffe, die Munition braucht")end
 note("Munition ist voll für " .. math.max(n,1)..(n>1 and " Waffen" or " Waffe"))
 end
@@ -2053,7 +2055,7 @@ local function spawnCar(name)
 local key,kind=vh.find_model(name)
 if not key or kind~="vehicle" then return note("Kein Fahrzeug mit dem Namen " .. name)end
 if S.replace and there(lastCar)then
-if car()==lastCar then N("eB",me())end
+if car()==lastCar then N("eD",me())end
 vh.delete_entity(lastCar)
 end
 note(nice(name).. " wird geladen")
@@ -2061,7 +2063,7 @@ local v,made=vh.spawn_vehicle(key,ahead(0,7),facing())
 if not v then return note(made and nice(name).. " steht irgendwo in der Nähe" or "Das Spiel hat " .. nice(name).. " abgelehnt")end
 lastCar=v
 spawned[#spawned+1]=v
-if S.getIn then N("dX",me(),v,-1)end
+if S.getIn then N("dZ",me(),v,-1)end
 note(nice(name).. " steht bereit")
 return v
 end
@@ -2072,7 +2074,7 @@ local function circle(at,r,z)
 local out={}
 for i=0,24 do
 local a=i*0.2618
-if N("bP",{x=at.x+math.cos(a)*r,y=at.y+math.sin(a)*r,z=z},bx,by)then
+if N("bQ",{x=at.x+math.cos(a)*r,y=at.y+math.sin(a)*r,z=z},bx,by)then
 out[i+1]={buffer.readf32(bx,0),buffer.readf32(by,0)}
 else
 out[i+1]=false
@@ -2082,26 +2084,26 @@ return out
 end
 Show.ring=circle
 function Show.holo(e,at,r,tall)
-N("b2",e,math.floor(105+30*math.sin(now/260)),false)
-N("bO",{x=at.x,y=at.y,z=at.z+tall},40,200,255,r*2.2,3.0)
+N("b3",e,math.floor(105+30*math.sin(now/260)),false)
+N("bP",{x=at.x,y=at.y,z=at.z+tall},40,200,255,r*2.2,3.0)
 local low=at.z -(r<1 and 0.95 or 0.4)
 hud.holo={circle(at,r,low),circle(at,r,low+tall),circle(at,r,low+tall*(0.5 - 0.5*math.cos(now/700)))}
 end
 function Show.ghost(st,e,pos,hard)
 if now -(st.checked or 0)>200 then
 st.checked=now
-if hard and not N("aL",e)then N("b7",e,false,false)end
-N("b6",e,false,false,false)
-N("aK",e,true)
-N("bH",e,true)
+if hard and not N("aM",e)then N("b8",e,false,false)end
+N("b7",e,false,false,false)
+N("aL",e,true)
+N("bI",e,true)
 end
-N("bE",e,me(),true)
-N("bE",me(),e,true)
+N("bF",e,me(),true)
+N("bF",me(),e,true)
 if pos and distance(where(e),pos)>0.05 then put(e,pos)end
 end
 function Show.solid(e)
-N("b1",e)
-N("bH",e,true)
+N("b2",e)
+N("bI",e,true)
 end
 for _,i in ipairs({12,13,14,16,17,18})do
 for _,name in ipairs(D.vehicles[i])do Show.far[name]=true end
@@ -2120,7 +2122,7 @@ back=remove,
 }
 local function place(name)
 local p,dir,far=where(me()),facing(),Show.far[name] and 15 or 7
-if car()then far+=4 else dir=N("a7",2).z end
+if car()then far+=4 else dir=N("a8",2).z end
 local at={x=p.x - math.sin(dir)*far,y=p.y+math.cos(dir)*far,z=p.z}
 if there(lastCar)and car()~=lastCar and not S.replace and distance(where(lastCar),at)<6 then
 at.x+=math.cos(dir)*5
@@ -2131,7 +2133,7 @@ end
 local function try(st,item)
 remove(st)
 local v_=car()
-if v_ and N("aU",v_)>4 then
+if v_ and N("aV",v_)>4 then
 item.tip="Halte an, dann siehst du die Vorschau. Enter geht auch so."
 return true
 end
@@ -2145,15 +2147,15 @@ st.at,st.dir=place(item.model)
 local v=vh.spawn_vehicle(key,st.at,st.dir,stale)
 if not v then return stale()end
 st.v,st.on=v,item
-N("g9",v,true,0,true)
-N("aK",v,true)
-N("bD",v,true)
-N("g3",v,false)
-N("b7",v,false,false)
-N("b6",v,false,false,false)
+N("gB",v,true,0,true)
+N("aL",v,true)
+N("bE",v,true)
+N("g5",v,false)
+N("b8",v,false,false)
+N("b7",v,false,false,false)
 st.pos,st.checked=where(v),now
-N("fW",v,2)
-N("b2",v,120,false)
+N("fY",v,2)
+N("b3",v,120,false)
 if item.dress and not stale()then
 WAIT(150)
 st.seed=math.random(1,2 ^ 30)
@@ -2175,7 +2177,7 @@ return false
 end
 remove(st)
 if S.replace and there(lastCar)then
-if car()==lastCar then N("eB",me())end
+if car()==lastCar then N("eD",me())end
 vh.delete_entity(lastCar)
 end
 lastCar=v
@@ -2185,7 +2187,7 @@ WAIT(150)
 math.randomseed(st.seed or 1)
 item.dress(v)
 end
-if S.getIn then N("dX",me(),v,-1)end
+if S.getIn then N("dZ",me(),v,-1)end
 note(item.label .. " steht bereit")
 return true
 end
@@ -2201,7 +2203,7 @@ st.again=(st.again or 0)+1
 st.v,st.on,Live.item=nil,nil,nil
 elseif Live.lot==lot and st.on and there(st.v)then
 Show.ghost(st,st.v,st.pos,true)
-N("bB",st.v,st.dir+0.9+now/2500 % 6.2832)
+N("bC",st.v,st.dir+0.9+now/2500 % 6.2832)
 local big_=Show.far[st.on.model]
 Show.holo(st.v,st.at,big_ and 7 or 3.2,big_ and 4 or 1.9)
 elseif Live.lot==Show.people and st.on and there(st.ped)then
@@ -2251,11 +2253,11 @@ shelf(p,D.vehicles,function(sub,name)Show.row(sub,nice(name),name)end)
 buildFavs()
 end
 local function fix(v)
-N("g0",v)
-for tyre=0,7 do N("gC",v,tyre)end
-N("fZ",v,1.0)
-N("fR",v,1.0)
-N("fV",v,0.0)
+N("g2",v)
+for tyre=0,7 do N("gE",v,tyre)end
+N("g1",v,1.0)
+N("fT",v,1.0)
+N("fX",v,0.0)
 end
 local function buildMyCar()
 local p=P.mycar
@@ -2264,17 +2266,17 @@ switch(p,"Unzerstörbar","carGod")
 switch(p,"Immer repariert","carFix")
 pick(p,"Motorleistung",{"Normal","+2","+5","+10","+20"},"power",function(i)
 local v=car()
-if i==1 and v then N("fT",v,0.0)end
+if i==1 and v then N("fV",v,0.0)end
 end)
 p:action("Reparieren und waschen",inCar(function(v)fix(v)note("Repariert")end))
 p:action("Aufrichten",inCar(function(v)
-local r=N("aT",v,2)
-N("bF",v,{x=0,y=0,z=r.z},2,true)
+local r=N("aU",v,2)
+N("bG",v,{x=0,y=0,z=r.z},2,true)
 end))
 p:action("Turboschub",inCar(function(v)
-N("g1",v,N("aU",v)+20.0,false)
+N("g3",v,N("aV",v)+20.0,false)
 end))
-p:action("Vollbremsung",inCar(function(v)N("g1",v,0.0,false)end))
+p:action("Vollbremsung",inCar(function(v)N("g3",v,0.0,false)end))
 p:action("Letztes Spawn-Fahrzeug herholen",function()
 if not there(lastCar)then return note("Kein gespawntes Fahrzeug da")end
 if car()==lastCar then return note("Du sitzt schon drin")end
@@ -2283,15 +2285,15 @@ end)
 More.car(p)
 end
 local Tune=(function()
-local function add(v,part)N("gE",v,part,false)end
-local function take(v,part)N("gN",v,part)end
+local function add(v,part)N("gG",v,part,false)end
+local function take(v,part)N("gP",v,part)end
 local function inSlot(v,slot)
-local part=N("gI",v,slot)
+local part=N("gK",v,slot)
 if not part or part==0 or part==0xFFFFFFFF then return nil end
 return part
 end
 local function slotOf(part)
-local slot=N("gJ",part)
+local slot=N("gL",part)
 if not slot or slot==0 or slot==part or slot==0xFFFFFFFF then return nil end
 return slot
 end
@@ -2315,7 +2317,7 @@ add(v,part)
 if not trust then
 for _=1,8 do
 WAIT(60)
-if inSlot(v,slot)==part or N("gL",v,part)then
+if inSlot(v,slot)==part or N("gN",v,part)then
 b.new[slot]=part
 return true
 end
@@ -2364,7 +2366,7 @@ if item.trust or not item.part then return true end
 for _=1,6 do
 WAIT(50)
 if not there(st.v)then return false end
-if inSlot(st.v,st.slot)==item.part or N("gL",st.v,item.part)then return true end
+if inSlot(st.v,st.slot)==item.part or N("gN",st.v,item.part)then return true end
 end
 swap(st,st.old)
 return false
@@ -2435,7 +2437,7 @@ end
 local function readShop(v)
 shop={car=v,slots={}}
 local model=vh.model_name(vh.model_key(v))or "?"
-local kit=N("h9",v)
+local kit=N("hB",v)
 if not kit or kit==0 then
 vise.log("NEON Trainer: " .. model .. " hat keine Teileliste")
 return
@@ -2462,13 +2464,13 @@ if took>0.12 then lame+=1 end
 return answer
 end
 local slots,seen,asked,parts={},{},0,0
-local groups=math.min(calmly(N,"h8",kit)or 0,400)
+local groups=math.min(calmly(N,"hA",kit)or 0,400)
 vise.log("NEON Trainer: " .. groups .. " Gruppen")
 for g=0,groups - 1 do
 if lame>=3 then break end
-for i=0,math.min(calmly(N,"hA",kit,g)or 0,2000)- 1 do
+for i=0,math.min(calmly(N,"hC",kit,g)or 0,2000)- 1 do
 if lame>=3 then break end
-local part=calmly(N,"hB",kit,g,i)
+local part=calmly(N,"hD",kit,g,i)
 if part and part~=0 and not seen[part] then
 seen[part]=true
 local slot=calmly(slotOf,part)
@@ -2785,7 +2787,7 @@ for i=1,#k[2],5 do
 local preset,label=num(k[2],i,5),k[1] .. " " ..(i//5+1)
 kitPage2:action(label,function()
 if car()~=v then return note("Steig wieder in dieses Fahrzeug")end
-N("gF",v,preset)
+N("gH",v,preset)
 changed[v]=nil
 shop.car=nil
 note(label)
@@ -2795,10 +2797,10 @@ end
 end
 local handling=newPage("Fahrverhalten")
 local tuned,base=nil,{}
-local function physics(v,field,value)return N("hK",v,vise.joaat(field),value)end
+local function physics(v,field,value)return N("hM",v,vise.joaat(field),value)end
 local function stock(v,field)
 if base[field]==nil then
-local ok,value=N2("h7",v,vise.joaat(field))
+local ok,value=N2("h9",v,vise.joaat(field))
 base[field]=ok and value or false
 end
 return base[field]
@@ -2842,10 +2844,10 @@ row("Höhe hinten","rear",HEIGHT_NAME,5,lift(3))
 local BEND={0,0.5,1,2,5}
 row("Blechschäden","bend",{"Keine","Wenig","Normal","Stark","Extrem"},3,
 function(v,i)return physics(v,"fDeformationScale",BEND[i])end)
-row("Rutschig (Driften)","drift",{"Aus","An"},1,function(v,i)N("gA",v,i==2)end)
+row("Rutschig (Driften)","drift",{"Aus","An"},1,function(v,i)N("gC",v,i==2)end)
 handling:action("Alles auf Werkswerte",anyCar(function(v)
-N("hI",v)
-N("gA",v,false)
+N("hK",v)
+N("gC",v,false)
 picked={}
 buildHandling()
 note("Fahrverhalten zurückgesetzt")
@@ -2864,55 +2866,55 @@ local p=extraPage
 p:clear()
 p:action("Nitro einbauen",anyCar(function(v)
 local ok=fit(v,BOOST,NITRO)
-if not ok then N("gM",v,100.0)end
-N("gP",v,1.0)
-note((ok or N("gK",v))and "Nitro ist drin" or "Nitro geht bei diesem Fahrzeug nicht")
+if not ok then N("gO",v,100.0)end
+N("gR",v,1.0)
+note((ok or N("gM",v))and "Nitro ist drin" or "Nitro geht bei diesem Fahrzeug nicht")
 end))
 switch(p,"Nitro immer voll","nitro")
 switch(p,"Kugelsichere Reifen","tyres")
 switch(p,"Unzerstörbare Lampen","lamps")
 switch(p,"Räder fallen nie ab","wheels")
 p:action("Dach öffnen",anyCar(function(v)
-if not N("fK",v,false)then return note("Das ist kein Cabrio")end
-N("fL",v,false)
+if not N("fM",v,false)then return note("Das ist kein Cabrio")end
+N("fN",v,false)
 end))
 p:action("Dach schließen",anyCar(function(v)
-if not N("fK",v,false)then return note("Das ist kein Cabrio")end
-N("fM",v,false)
+if not N("fM",v,false)then return note("Das ist kein Cabrio")end
+N("fO",v,false)
 end))
 for i,name in ipairs({"Tür vorne links","Tür vorne rechts","Tür hinten links","Tür hinten rechts","Motorhaube","Kofferraum"})do
 p:action(name .. " öffnen",anyCar(function(v)
-if not N("gH",v,i - 1)then return note("Gibt es hier nicht")end
-N("fY",v,i - 1,false,false)
+if not N("gJ",v,i - 1)then return note("Gibt es hier nicht")end
+N("g0",v,i - 1,false,false)
 end))
 end
-p:action("Alles schließen",anyCar(function(v)N("fX",v,false)end))
-p:choice("Warnblinker",{"Aus","An"},1,function(i)local v=car()if v then N("gQ",v,i==2)end end)
-p:choice("Fernlicht",{"Aus","An"},1,function(i)local v=car()if v then N("g2",v,i==2)end end)
-p:choice("Innenlicht",{"Aus","An"},1,function(i)local v=car()if v then N("g7",v,i==2)end end)
+p:action("Alles schließen",anyCar(function(v)N("fZ",v,false)end))
+p:choice("Warnblinker",{"Aus","An"},1,function(i)local v=car()if v then N("gS",v,i==2)end end)
+p:choice("Fernlicht",{"Aus","An"},1,function(i)local v=car()if v then N("g4",v,i==2)end end)
+p:choice("Innenlicht",{"Aus","An"},1,function(i)local v=car()if v then N("g9",v,i==2)end end)
 p:choice("Schlamm",{"Sauber","Etwas","Viel","Komplett"},1,function(i)
 local v=car()
-if v then N("gO",v,(i - 1)/3)end
+if v then N("gQ",v,(i - 1)/3)end
 end)
 end
 buildExtras()
 local function keepExtras(v)
 if S.nitro then
-if not N("gK",v)then N("gM",v,100.0)end
-N("gP",v,1.0)
+if not N("gM",v)then N("gO",v,100.0)end
+N("gR",v,1.0)
 end
 if S.tyres then
-for i=0,7 do N("gU",v,i,true)end
+for i=0,7 do N("gW",v,i,true)end
 end
-if S.lamps then N("g5",v,true)end
-if S.wheels then N("gD",v,false)end
+if S.lamps then N("g7",v,true)end
+if S.wheels then N("gF",v,false)end
 end
 function OFF.tyres()
 local v=car()
-if v then for i=0,7 do N("gU",v,i,false)end end
+if v then for i=0,7 do N("gW",v,i,false)end end
 end
-function OFF.lamps()local v=car()if v then N("g5",v,false)end end
-function OFF.wheels()local v=car()if v then N("gD",v,true)end end
+function OFF.lamps()local v=car()if v then N("g7",v,false)end end
+function OFF.wheels()local v=car()if v then N("gF",v,true)end end
 local tunes=store.get("tunes",{})
 local tunesPage=newPage("Gespeicherte Tunings")
 local EXTRA_SLOTS={PAINT_SLOT[1],PAINT_SLOT[2],PAINT_SLOT[3],PAINT_SLOT[4],PAINT_SLOT[5],RIMS,TINT,NEON}
@@ -2998,7 +3000,7 @@ end
 end
 end
 local function preset(v,id)
-N("gF",v,id)
+N("gH",v,id)
 changed[v]=nil
 shop.car=nil
 end
@@ -3034,9 +3036,9 @@ end
 end
 local function otherCar()
 local e=aimedAt()
-if e and N("aZ",e)then return e end
+if e and N("b0",e)then return e end
 local at=where(me())
-e=N("hF",1,at.x,at.y,at.z,60.0,car()or lastCar)
+e=N("hH",1,at.x,at.y,at.z,60.0,car()or lastCar)
 return there(e)and e or nil
 end
 local function partsOf(v)
@@ -3160,9 +3162,9 @@ local function cash(where_,amount,what)
 return function()
 local done=false
 if amount<0 and where_==BANK then
-done=(N("gW",-amount)or 0)>0
+done=(N("gY",-amount)or 0)>0
 end
-local balance=N("gV",where_,done and 0 or amount)
+local balance=N("gX",where_,done and 0 or amount)
 if not balance or balance<0 then return note("Das Konto ist gerade nicht erreichbar")end
 note(what .. ": " .. points(balance).. " Dollar")
 end
@@ -3175,7 +3177,7 @@ end
 local function empty(where_,what)
 local asked=-10000
 p:action(what .. " ganz leeren",function()
-local have=N("gV",where_,0)
+local have=N("gX",where_,0)
 if not have or have<0 then return note("Das Konto ist gerade nicht erreichbar")end
 if have==0 then return note(what .. " ist schon leer")end
 if now - asked>6000 then
@@ -3203,19 +3205,19 @@ if not GUNS[S.guardGun] then S.guardGun=1 end
 local MAX_GUARDS=7
 local guards,stay,attackUntil={},false,0
 local function group()
-local g=N("d6",me())
+local g=N("d7",me())
 if not g then
-g=N("d4",0)
+g=N("d5",0)
 if g then
-N("dP",me(),g,true)
-N("dN",g,999.0)
+N("dR",me(),g,true)
+N("dP",g,999.0)
 end
 end
 return g
 end
 local function join(ped)
 local g=group()
-if g then N("dQ",ped,g)end
+if g then N("dS",ped,g)end
 end
 local function sweep()
 for i=#guards,1,-1 do
@@ -3231,15 +3233,15 @@ end
 local function hire(ped)
 sweep()
 if #guards>=MAX_GUARDS then return note("Mehr als " .. MAX_GUARDS .. " Bodyguards gehen nicht")end
-N("b3",ped,true,true)
+N("b4",ped,true,true)
 join(ped)
-N("e1",ped,N("d7",me()))
-N("dT",ped,2)
-N("dO",ped,60)
-N("dY",ped,true)
+N("e3",ped,N("d8",me()))
+N("dV",ped,2)
+N("dQ",ped,60)
+N("e0",ped,true)
 vh.give_weapon(ped,GUNS[S.guardGun][2])
 guards[#guards+1]={ped=ped}
-if stay then N("fA",ped,-1)end
+if stay then N("fC",ped,-1)end
 note(#guards ..(#guards==1 and " Bodyguard" or " Bodyguards"))
 end
 local function newGuard()
@@ -3253,7 +3255,7 @@ end
 local function dismiss()
 for _,g in ipairs(guards)do
 if there(g.ped)then
-N("dH",g.ped)
+N("dJ",g.ped)
 vh.delete_entity(g.ped)
 end
 end
@@ -3265,13 +3267,13 @@ if #guards==0 or stay or now<attackUntil or car()then return end
 local at=where(me())
 for _,g in ipairs(guards)do
 local d=distance(where(g.ped),at)
-if N("dC",g.ped,nil)then
+if N("dD",g.ped,nil)then
 g.running=nil
 elseif d>8 and not g.running then
-N("f8",g.ped,me(),-1,3.0,3.0)
+N("fA",g.ped,me(),-1,3.0,3.0)
 g.running=true
 elseif d<4 and g.running then
-N("f3",g.ped,true,false)
+N("f5",g.ped,true,false)
 join(g.ped)
 g.running=nil
 end
@@ -3279,7 +3281,7 @@ end
 end
 local function target()
 local e=aimedAt()
-if e and N("aY",e)and not(e==me())then return e end
+if e and N("aZ",e)and not(e==me())then return e end
 local ped=closestPed(where(me()),15.0)
 if ped and ped~=me()and not isGuard(ped)and alive(ped)then return ped end
 return nil
@@ -3291,7 +3293,7 @@ if not ped then return note("Niemand in der Nähe")end
 f(ped)
 end
 end
-local function fight(ped,foe)N("f7",ped,foe,0,16,0,0)end
+local function fight(ped,foe)N("f9",ped,foe,0,16,0,0)end
 local function buildGuards()
 local p=P.guards
 p:clear()
@@ -3307,7 +3309,7 @@ p:action("Folgt mir",function()
 sweep()
 stay=false
 for _,g in ipairs(guards)do
-N("f3",g.ped,true,false)
+N("f5",g.ped,true,false)
 join(g.ped)
 g.running=nil
 end
@@ -3316,12 +3318,12 @@ end)
 p:action("Bleibt hier",function()
 sweep()
 stay=true
-for _,g in ipairs(guards)do N("fA",g.ped,-1)end
+for _,g in ipairs(guards)do N("fC",g.ped,-1)end
 note("Sie bleiben hier")
 end)
 p:action("Greift an, worauf ich ziele",function()
 local foe=aimedAt()
-if not foe or not N("aY",foe)then return note("Ziele zuerst auf jemanden")end
+if not foe or not N("aZ",foe)then return note("Ziele zuerst auf jemanden")end
 if isGuard(foe)then return note("Das ist einer von deinen Leuten")end
 sweep()
 attackUntil=now+15000
@@ -3336,11 +3338,11 @@ local function buildNpc()
 local p=P.npc
 p:info("Gilt für dein Ziel, sonst für die nächste Person")
 p:action("Wer ist das?",onTarget(function(ped)
-note((vh.model_name(vh.model_key(ped))or "Unbekannt").. ", Leben " .. N("aP",ped))
+note((vh.model_name(vh.model_key(ped))or "Unbekannt").. ", Leben " .. N("aQ",ped))
 end))
-p:action("Einfrieren",onTarget(function(ped)N("aK",ped,true)end))
-p:action("Auftauen",onTarget(function(ped)N("aK",ped,false)end))
-p:action("Hände hoch",onTarget(function(ped)N("f9",ped,-1,me(),-1,1)end))
+p:action("Einfrieren",onTarget(function(ped)N("aL",ped,true)end))
+p:action("Auftauen",onTarget(function(ped)N("aL",ped,false)end))
+p:action("Hände hoch",onTarget(function(ped)N("fB",ped,-1,me(),-1,1)end))
 p:action("Greif mich an",onTarget(function(ped)fight(ped,me())end))
 p:action("Bewaffnen",onTarget(function(ped)
 note(vh.give_weapon(ped,GUNS[S.guardGun][2])and "Bewaffnet" or "Das Spiel gibt die Waffe nicht her")
@@ -3358,20 +3360,20 @@ local spots=store.get("spots",{})
 local spotPage=newPage("Meine Orte")
 local function land()
 if there(flying)then
-N("aK",flying,false)
-N("b6",flying,true,true,false)
+N("aL",flying,false)
+N("b7",flying,true,true,false)
 end
 flying=nil
 end
 local function groundAt(x,y)
 local z,normal=buffer.create(16),buffer.create(32)
-if N("cG",{x=x,y=y,z=1000.0},z,normal)then return buffer.readf32(z,0)end
+if N("cH",{x=x,y=y,z=1000.0},z,normal)then return buffer.readf32(z,0)end
 return nil
 end
 local function waterAt(x,y,ground)
 local out=buffer.create(16)
 for _,z in ipairs({ground+3,math.max(ground,0)+40})do
-if N("hO",{x=x,y=y,z=z},out)then
+if N("hQ",{x=x,y=y,z=z},out)then
 local w=buffer.readf32(out,0)
 if w>ground+0.3 and w<ground+80 and w>-20 and w<300 then return w end
 end
@@ -3380,7 +3382,7 @@ return ground<-0.5 and 0 or nil
 end
 local HEIGHTS={{40,1400},{140,700},{8,700},{280,600},{450,600},{650,600},{850,600}}
 local function hover(mover,x,y,z)
-N("eZ",{x=x,y=y,z=z})
+N("f1",{x=x,y=y,z=z})
 put(mover,{x=x,y=y,z=z})
 WAIT(20)
 return there(mover)
@@ -3395,7 +3397,7 @@ if not hover(mover,x,y,h[1])then return nil end
 local z=groundAt(x,y)
 if z then
 local same,first=now,now
-while now - same<250 and now - first<1500 or not N("aW",mover)and now - first<700 do
+while now - same<250 and now - first<1500 or not N("aX",mover)and now - first<700 do
 if not hover(mover,x,y,z+1.2)then return nil end
 local again=groundAt(x,y)
 if again and math.abs(again - z)>0.3 then z,same=again,now end
@@ -3415,8 +3417,8 @@ local mover=car()or me()
 local from=where(mover)
 local function free()
 if there(mover)and not live.noclip then
-N("aK",mover,false)
-N("bG",mover,{x=0,y=0,z=0})
+N("aL",mover,false)
+N("bH",mover,{x=0,y=0,z=0})
 end
 end
 undo=function()
@@ -3425,10 +3427,10 @@ if there(mover)then put(mover,from)end
 free()
 end
 local good,ground=pcall(function()
-N("aK",mover,true)
+N("aL",mover,true)
 if not z then return findGround(mover,x,y)end
 local start=now
-repeat hover(mover,x,y,z)until now - start>3000 or now - start>250 and N("aW",mover)
+repeat hover(mover,x,y,z)until now - start>3000 or now - start>250 and N("aX",mover)
 return z
 end)
 busy=false
@@ -3449,14 +3451,14 @@ WAIT(200)
 if not there(mover)or live.noclip or busy then return end
 if where(mover).z<ground - 3 then
 put(mover,{x=x,y=y,z=(groundAt(x,y)or ground)+1.5})
-N("bG",mover,{x=0,y=0,z=0})
+N("bH",mover,{x=0,y=0,z=0})
 end
 end
 end)
 end
 local function toWaypoint()
-if not N("c9")then return note("Setze zuerst einen Wegpunkt auf der Karte")end
-local w=N("cA")
+if not N("cA")then return note("Setze zuerst einen Wegpunkt auf der Karte")end
+local w=N("cB")
 travel(w.x,w.y)
 end
 local buildTravel
@@ -3505,16 +3507,16 @@ local e=car()or me()
 if flying and not(flying==e)then land()end
 if not e then return end
 flying=e
-N("aK",e,true)
-N("b6",e,false,false,false)
+N("aL",e,true)
+N("b7",e,false,false,false)
 if busy or ask then return end
 local ahd,side,up=down("W")- down("S"),down("D")- down("A"),down("SPACE")- down("CTRL")
 if ahd==0 and side==0 and up==0 then return end
-local p,c=where(e),N("a6")
+local p,c=where(e),N("a7")
 local x,y,z=p.x - c.x,p.y - c.y,p.z - c.z
 local len,flat=math.sqrt(x*x+y*y+z*z),math.sqrt(x*x+y*y)
 if len<0.01 or flat<0.01 then return end
-local step=(input.is_down("SHIFT")and 80.0 or 18.0)*N("cF")
+local step=(input.is_down("SHIFT")and 80.0 or 18.0)*N("cG")
 put(e,{
 x=p.x+(x/len*ahd+y/flat*side)*step,
 y=p.y+(y/len*ahd - x/flat*side)*step,
@@ -3528,7 +3530,7 @@ local WEATHER={
 }
 local function setSpeed(i)
 live.slow=i
-if i==1 then N("cI",1.0)end
+if i==1 then N("cJ",1.0)end
 end
 local function buildWorld()
 local p=P.world
@@ -3538,21 +3540,21 @@ for i,w in ipairs(WEATHER)do names[i+1]=w[1] end
 for h=0,23 do hours[h+1]=string.format("%02d:00",h)end
 p:choice("Wetter",names,live.weather,function(i)
 live.weather=i
-if i==1 then return N("cC")end
-N("cJ",vise.joaat(WEATHER[i - 1][2]),true,true,false,0.0,2,false)
+if i==1 then return N("cD")end
+N("cK",vise.joaat(WEATHER[i - 1][2]),true,true,false,0.0,2,false)
 end)
 p:choice("Uhrzeit",hours,live.hour,function(i)
 live.hour=i
-N("aG",i - 1,0,0,false)
+N("aH",i - 1,0,0,false)
 end)
 p:toggle("Uhr anhalten",live.clock,function(on)
 live.clock=on
-N("aF",on,false)
+N("aG",on,false)
 end)
 p:choice("Zeitlupe",{"Aus","75%","50%","25%","10%"},live.slow,setSpeed)
 p:choice("Schwerkraft",{"Normal","Wenig","Sehr wenig","Keine"},live.gravity,function(i)
 live.gravity=i
-N("cW",i - 1)
+N("cX",i - 1)
 end)
 local amount={"Keine","Halb","Normal","Doppelt","Dreifach"}
 pick(p,"Verkehr",amount,"traffic",function()More.crowd("traffic")end)
@@ -3561,8 +3563,8 @@ switch(p,"Fußgänger fliehen","flee")
 switch(p,"Keine Streifenpolizei","noCops")
 More.world(p)
 p:head("Aufräumen")
-p:action("Umgebung räumen (50 m)",function()N("cB",where(me()),50.0,0)end)
-p:action("Explosion vor mir",function()N("bK",ahead(0,15),2,1.0,true,false,1.0)end)
+p:action("Umgebung räumen (50 m)",function()N("cC",where(me()),50.0,0)end)
+p:action("Explosion vor mir",function()N("bL",ahead(0,15),2,1.0,true,false,1.0)end)
 p:action("Alles löschen, was ich gespawnt habe",function()
 local n=0
 for _,e in ipairs(spawned)do
@@ -3585,8 +3587,9 @@ More.about(p)
 end
 local function show()
 local v=S.speedo and car()
-hud.speed=v and N("aU",v)*3.6 or nil
-local rpm=v and N("fG",v)or -1
+if v and(not N("dI",me())or N("a0"))then v=nil end
+hud.speed=v and N("aV",v)*3.6 or nil
+local rpm=v and N("fI",v)or -1
 hud.rpm=rpm>=0 and rpm<30000 and rpm or nil
 if v~=hud.car then hud.car,hud.top=v,8000 end
 if hud.rpm and rpm>hud.top then hud.top=math.ceil(rpm/1000)*1000 end
@@ -3637,12 +3640,12 @@ local function hash(v)return vise.joaat(v[3])end
 function Gfx.apply()
 for _,v in ipairs(VALUES)do
 local i,key=G[v[2]] or 5,hash(v)
-local base=i~=5 and not missing[v[2]] and N("h6",key)
+local base=i~=5 and not missing[v[2]] and N("h8",key)
 if base and base==base then
 local value=v.mal and base*v.mal[i] or base+(v.plus and v.plus[i] or 0)
-held[v[2]]=N("hJ",key,math.max(value,v.low or value))
+held[v[2]]=N("hL",key,math.max(value,v.low or value))
 elseif held[v[2]] then
-N("gX",key)
+N("gZ",key)
 held[v[2]]=nil
 end
 end
@@ -3652,10 +3655,10 @@ function Gfx.filter()
 local name,strength=G.filter,0.25*(G.strength or 4)
 if Gfx.snow>1 then name,strength="w_mod_misc_hail",Gfx.snow==2 and 0.6 or 1 end
 if name then
-N("bW",vise.joaat(name))
-N("bU",strength)
+N("bX",vise.joaat(name))
+N("bV",strength)
 elseif on then
-N("bM")
+N("bN")
 end
 on=name
 end
@@ -3733,9 +3736,9 @@ p:head("Bild")
 local gone_={}
 for _,v in ipairs(VALUES)do
 if missing[v[2]]==nil then
-local now_=N("h6",hash(v))
-local ok=now_==now_ and N("hJ",hash(v),now_)
-if ok then N("gX",hash(v))end
+local now_=N("h8",hash(v))
+local ok=now_==now_ and N("hL",hash(v),now_)
+if ok then N("gZ",hash(v))end
 missing[v[2]]=not ok
 vise.log(string.format("NEON Trainer: Grafik %s = %.3f, %s",v[3],now_,ok and "geht" or "gibt es nicht"))
 end
@@ -3757,7 +3760,7 @@ end
 P.gfx.enter=function()if not built then build(P.gfx)end end
 local nextLook,nextFilter=0,0
 function Gfx.frame()
-if G.lod or Gfx.scale then N("eY",math.max(0.4,(LOD[G.lod] or 0.7)*(Gfx.scale or 1)))end
+if G.lod or Gfx.scale then N("f0",math.max(0.4,(LOD[G.lod] or 0.7)*(Gfx.scale or 1)))end
 if current()==P.gfx and not built and #jobs==0 then later(function()build(P.gfx)end)end
 if hud.stage then return end
 if now>=nextLook then
@@ -3766,7 +3769,7 @@ Gfx.apply()
 end
 if now>=nextFilter then
 nextFilter=now+2000
-if(G.filter or Gfx.snow>1)and N("bQ")==-1 then Gfx.filter()end
+if(G.filter or Gfx.snow>1)and N("bR")==-1 then Gfx.filter()end
 end
 end
 function Gfx.stop()
@@ -3783,7 +3786,7 @@ local fun={}
 local flown
 local stormAt,holeAt
 local function lookWay()
-local p,c=where(car()or me()),N("a6")
+local p,c=where(car()or me()),N("a7")
 local x,y,z=p.x - c.x,p.y - c.y,p.z - c.z
 local len=math.max(math.sqrt(x*x+y*y+z*z),0.01)
 return{x=x/len,y=y/len,z=z/len}
@@ -3805,7 +3808,7 @@ end
 return out
 end
 local function push(e,x,y,z)
-N("aH",e,1,{x=x,y=y,z=z},{x=0,y=0,z=0},0,false,true,true,false,true)
+N("aI",e,1,{x=x,y=y,z=z},{x=0,y=0,z=0},0,false,true,true,false,true)
 end
 local function pushAway(n,c,radius,strength,up)
 local x,y=n.at.x - c.x,n.at.y - c.y
@@ -3814,16 +3817,16 @@ if len<0.05 then x,y,len=0,1,1 end
 local k=strength*(1 - 0.5*math.min(1,n.d/radius))
 push(n.e,x/len*k,y/len*k,k*up)
 end
-local function speedTo(e,x,y,z)N("bG",e,{x=x,y=y,z=z})end
+local function speedTo(e,x,y,z)N("bH",e,{x=x,y=y,z=z})end
 function More.shot(e)
 if S.gun==1 or e==me()or e==car()then return end
 if S.gun==2 then vh.delete_entity(e)
 elseif S.gun==3 then
-local d,k=lookWay(),N("aY",e)and 60 or 240
+local d,k=lookWay(),N("aZ",e)and 60 or 240
 push(e,d.x*k,d.y*k,d.z*k+k/4)
-elseif S.gun==4 then push(e,0,0,N("aY",e)and 50 or 160)
-elseif S.gun==5 then N("aK",e,true)
-elseif S.gun==6 then N("bL",e,1.0,0,0)
+elseif S.gun==4 then push(e,0,0,N("aZ",e)and 50 or 160)
+elseif S.gun==5 then N("aL",e,true)
+elseif S.gun==6 then N("bM",e,1.0,0,0)
 else
 local at=where(e)
 put(car()or me(),{x=at.x,y=at.y,z=at.z+2})
@@ -3837,7 +3840,7 @@ p:action("Munition auffüllen",Gun.fillAll)
 end
 local function hop(v)push(v,0,0,7)speedTo(v,More.vx,More.vy,8)end
 local function landCar()
-if there(flown)then N("g3",flown,true)end
+if there(flown)then N("g5",flown,true)end
 flown=nil
 end
 function More.car(p)
@@ -3845,20 +3848,20 @@ switch(p,"Immer sauber halten","carClean")
 p:toggle("Fliegendes Auto",live.fly,function(on)live.fly=on if not on then landCar()end end)
 switch(p,"Tasten: J springt, K gibt Schub","carKeys")
 p:action("Zum Wegpunkt fahren lassen",inCar(function(v)
-if not N("c9")then return note("Setze zuerst einen Wegpunkt auf der Karte")end
-N("fE",v,N("cA"),20.0,0,0x104083,5.0,8.0)
+if not N("cA")then return note("Setze zuerst einen Wegpunkt auf der Karte")end
+N("fG",v,N("cB"),20.0,0,0x104083,5.0,8.0)
 note("Das Auto fährt zum Wegpunkt")
 end))
 p:action("Herumfahren lassen",inCar(function(v)
-N("fD",me(),v,20.0,786603,false)
+N("fF",me(),v,20.0,786603,false)
 note("Das Auto fährt von allein")
 end))
-p:action("Selbst weiterfahren",inCar(function()N("f3",me(),true,false)end))
+p:action("Selbst weiterfahren",inCar(function()N("f5",me(),true,false)end))
 p:choice("Sirene",{"Aus","Nur Licht","Licht und Ton"},1,function(i)
 local v=car()
 if not v then return note("Du sitzt in keinem Fahrzeug")end
-N("gT",v,i>1)
-N("g4",v,i==2)
+N("gV",v,i>1)
+N("g6",v,i==2)
 end)
 p:action("Kennzeichen ändern",inCar(function(v)
 askText("Kennzeichen, bis 8 Zeichen","",function(text)
@@ -3866,7 +3869,7 @@ text=string.sub(string.gsub(string.upper(text),"[^A-Z0-9 ]",""),1,8)
 if text=="" or not there(v)then return end
 local raw=buffer.create(16)
 buffer.writestring(raw,0,text)
-note(N("hL",v,raw)and "Kennzeichen: " .. text or "Dieses Fahrzeug nimmt kein Kennzeichen an")
+note(N("hN",v,raw)and "Kennzeichen: " .. text or "Dieses Fahrzeug nimmt kein Kennzeichen an")
 end)
 end))
 end
@@ -3874,74 +3877,74 @@ local FLOOD,WAVES,SEA={0.0,1.0,3.0,6.0,12.0},{1.0,0.1,2.5,5.0},{-1,0,8,12}
 local WINDS,WET={-1.0,0.0,12.0,45.0},{0.0,0.0,0.5,1.0}
 local SNOW={{},{"am_drizzle",0.4,-1.0},{"am_drizzle",0.6,-1.0},{"am_rain",0.8,-1.0},{"am_heavyrain",1.0,-1.0},{"am_heavyrain",1.0,12.0}}
 local function sky(name)
-if not name then return N("cC")end
-N("cJ",vise.joaat(name),true,true,false,0.0,2,false)
+if not name then return N("cD")end
+N("cK",vise.joaat(name),true,true,false,0.0,2,false)
 end
 local function setSnow(i)
 local before=live.snow or 1
 live.snow,Gfx.snow=i,i
 if i==1 then
-N("hM")
+N("hO")
 if before~=1 then sky(live.weather~=1 and WEATHER[live.weather - 1][2] or nil)end
-N("cL",WINDS[live.wind or 1])
+N("cM",WINDS[live.wind or 1])
 else
 sky(SNOW[i][1])
-N("hN",SNOW[i][2])
-N("cL",SNOW[i][3])
+N("hP",SNOW[i][2])
+N("cM",SNOW[i][3])
 end
 Gfx.filter()
 end
 local function holdSky()
-if(live.wind or 1)~=1 and(live.snow or 1)<6 then N("cL",WINDS[live.wind])end
+if(live.wind or 1)~=1 and(live.snow or 1)<6 then N("cM",WINDS[live.wind])end
 if(live.waves or 1)~=1 then
-N("hQ",SEA[live.waves],true)
-N("hP",WAVES[live.waves])
+N("hS",SEA[live.waves],true)
+N("hR",WAVES[live.waves])
 end
-if(live.flood or 1)~=1 then N("hR",FLOOD[live.flood])end
-if(live.wet or 1)~=1 then N("cK",WET[live.wet])end
-if live.gravity~=1 then N("cW",live.gravity - 1)end
-if(live.snow or 1)~=1 then N("hN",SNOW[live.snow][2])end
+if(live.flood or 1)~=1 then N("hT",FLOOD[live.flood])end
+if(live.wet or 1)~=1 then N("cL",WET[live.wet])end
+if live.gravity~=1 then N("cX",live.gravity - 1)end
+if(live.snow or 1)~=1 then N("hP",SNOW[live.snow][2])end
 end
 function More.world(p)
 p:head("Wetter extra")
 p:choice("Schnee",{"Aus","Einzelne Flocken","Leicht","Mittel","Stark","Schneesturm"},live.snow or 1,setSnow)
 p:choice("Wind",{"Vom Spiel","Windstill","Stark","Sturm"},live.wind or 1,function(i)
 live.wind=i
-N("cL",WINDS[i])
+N("cM",WINDS[i])
 end)
 p:choice("Straßen",{"Vom Spiel","Trocken","Feucht","Nass"},live.wet or 1,function(i)
 live.wet=i
-if i==1 then N("cM")else N("cK",WET[i])end
+if i==1 then N("cN")else N("cL",WET[i])end
 end)
 p:choice("Wellen",{"Vom Spiel","Glatt","Hoch","Riesig"},live.waves or 1,function(i)
 live.waves=i
-N("hQ",SEA[i],i>1)
-N("hP",WAVES[i])
+N("hS",SEA[i],i>1)
+N("hR",WAVES[i])
 end)
 p:choice("Hochwasser",{"Aus","+1 m","+3 m","+6 m","+12 m"},live.flood or 1,function(i)
 live.flood=i
-N("hR",FLOOD[i])
+N("hT",FLOOD[i])
 end)
-p:action("Blitz",function()N("cD")end)
+p:action("Blitz",function()N("cE")end)
 p:head("Regeln")
 switch(p,"Keine Sperrzonen","zones")
 end
 function More.crowdFrame()
 local cars,folk=DENSITY[S.traffic],DENSITY[S.people]
 if S.traffic~=3 then
-N("fU",cars)
-N("fQ",cars)
-N("gS",cars)
-N("fN",cars)
+N("fW",cars)
+N("fS",cars)
+N("gU",cars)
+N("fP",cars)
 end
 if S.people~=3 then
-N("dW",folk)
-N("e2",math.min(folk,1))
-N("eA",math.min(folk,1))
+N("dY",folk)
+N("e4",math.min(folk,1))
+N("eC",math.min(folk,1))
 end
 end
 local function ambient(e)
-local kind=N("aS",e)or 0
+local kind=N("aT",e)or 0
 return not vh.own[e] and kind>=1 and kind<=5
 end
 More.around,More.ambient=around,ambient
@@ -3949,16 +3952,16 @@ function More.crowd(what)
 later(function()
 local cars,folk=DENSITY[S.traffic],DENSITY[S.people]
 if what=="traffic" then
-N("gR",math.max(1,cars))
-N("fP",cars>0)
-N("fO",cars>0)
-if cars<1 and not N("hD")then N("gG")end
+N("gT",math.max(1,cars))
+N("fR",cars>0)
+N("fQ",cars>0)
+if cars<1 and not N("hF")then N("gI")end
 WAIT(100)
-if cars>0 then N("fH")end
+if cars>0 then N("fJ")end
 else
-if folk<1 and not N("hD")then N("e3",true,true,true)end
+if folk<1 and not N("hF")then N("e5",true,true,true)end
 WAIT(100)
-if folk>0 then N("d9")end
+if folk>0 then N("dA")end
 end
 end)
 end
@@ -3967,11 +3970,11 @@ function More.hold()
 if now<nextHold then return end
 nextHold=now+2000
 holdSky()
-if S.traffic~=3 then N("gR",math.max(1,DENSITY[S.traffic]))end
+if S.traffic~=3 then N("gT",math.max(1,DENSITY[S.traffic]))end
 end
 function More.screen(p)
-p:toggle("Nachtsicht",live.night,function(on)live.night=on N("bT",on)end)
-p:toggle("Wärmebild",live.heat,function(on)live.heat=on N("bV",on)end)
+p:toggle("Nachtsicht",live.night,function(on)live.night=on N("bU",on)end)
+p:toggle("Wärmebild",live.heat,function(on)live.heat=on N("bW",on)end)
 end
 local MOVES={
 {title="Tanzen",{"Hip-Hop ruhig",0x24B4D1A8},{"Hip-Hop",0x2D4B22B4},{"Hip-Hop peinlich",0xEC6DDEF7},{"Hip-Hop mit Zigarette",0x74D2C4DA},
@@ -3984,9 +3987,9 @@ local MOVES={
 {title="Sitzen",{"Meditieren",0x49A7A885},{"Yoga",0xEF7C9ECA},{"Am Boden mit Handy",0x0567F8BF},{"Am Boden rauchen",0x5ECF315D}},
 }
 local function play(ped,hash)
-N("fB",ped,hash,-1,true,0,N("aO",ped),false)
+N("fD",ped,hash,-1,true,0,N("aP",ped),false)
 end
-P.anim:action("Animation beenden",function()N("f3",me(),true,false)end)
+P.anim:action("Animation beenden",function()N("f5",me(),true,false)end)
 shelf(P.anim,MOVES,function(sub,m)
 sub:action(m[1],function()
 if car()then return note("Steig zuerst aus")end
@@ -4019,10 +4022,10 @@ p:toggle("Schwarzes Loch vor mir",fun.hole,function(on)fun.hole,holeAt=on,on and
 p:toggle("Meteoritenregen",fun.meteor,function(on)fun.meteor=on end)
 p:head("Leute")
 p:action("Alle tanzen",crowd(function(e)play(e,MOVES[1][math.random(#MOVES[1])][2])end,40,25))
-p:action("Alle Hände hoch",crowd(function(e)N("f9",e,-1,me(),-1,1)end,40,25))
-p:action("Alle beruhigen",crowd(function(e)N("f3",e,true,false)end,60,40))
-p:action("Alle einfrieren",crowd(function(e)N("aK",e,true)end,60,60))
-p:action("Alle auftauen",crowd(function(e)N("aK",e,false)end,120,60))
+p:action("Alle Hände hoch",crowd(function(e)N("fB",e,-1,me(),-1,1)end,40,25))
+p:action("Alle beruhigen",crowd(function(e)N("f5",e,true,false)end,60,40))
+p:action("Alle einfrieren",crowd(function(e)N("aL",e,true)end,60,60))
+p:action("Alle auftauen",crowd(function(e)N("aL",e,false)end,120,60))
 p:action("Massenschlägerei",function()
 local all=around(where(me()),50,0)
 if #all<2 then return note("Zu wenig Leute in der Nähe")end
@@ -4038,7 +4041,7 @@ end)
 p:action("Autos in der Nähe sprengen",function()
 local all=around(where(me()),60,1)
 for i,n in ipairs(all)do
-if n.d>10 and i<=12 then N("bK",n.at,2,1.0,true,false,0.6)WAIT(120)end
+if n.d>10 and i<=12 then N("bL",n.at,2,1.0,true,false,0.6)WAIT(120)end
 end
 end)
 end
@@ -4082,7 +4085,7 @@ end)
 end
 function More.about(p)
 p:head("Über")
-p:info("NEON Trainer 3.4, erstellt von Raicoon")
+p:info("NEON Trainer 3.5, erstellt von Raicoon")
 p:link("Updates",More.updates)
 end
 function More.build()buildFun()setLook(S)Live.on,ding.level=S.preview,S.sound end
@@ -4112,11 +4115,11 @@ end)
 end
 local slowed=false
 local function aimSlow()
-local aiming=S.aimslow~=1 and not hud.pose and not hud.stage and N("eH",N("eG"))
+local aiming=S.aimslow~=1 and not hud.pose and not hud.stage and N("eJ",N("eI"))
 if aiming then
-N("cI",AIMSLOW[S.aimslow])
+N("cJ",AIMSLOW[S.aimslow])
 elseif slowed then
-N("cI",SPEED[live.slow])
+N("cJ",SPEED[live.slow])
 end
 slowed=aiming
 end
@@ -4128,39 +4131,39 @@ function stopWalk()
 if now -(menu.left or -9999)>5000 or hud.stage then alone=0 return end
 local p,moved=me(),math.abs(input.pad_axis("LX"))+math.abs(input.pad_axis("LY"))>0.25
 for _,k in ipairs({"W","A","S","D"})do moved=moved or input.is_down(k)end
-if moved or car()or live.noclip or N("aU",p)<0.7 or N("dF",p)or N("dA",p)then
+if moved or car()or live.noclip or N("aV",p)<0.7 or N("dG",p)or N("dB",p)then
 alone=now
 return
 end
 if alone>0 and now - alone>900 then
 vise.log(string.format("NEON Trainer: Figur lief von allein, angehalten (Steuerung %.2f %.2f)",
-N("cZ",0,vise.joaat("INPUT_MOVE_LR")),N("cZ",0,vise.joaat("INPUT_MOVE_UD"))))
-N("f3",p,true,false)
+N("d0",0,vise.joaat("INPUT_MOVE_LR")),N("d0",0,vise.joaat("INPUT_MOVE_UD"))))
+N("f5",p,true,false)
 alone=now
 end
 end
 end
 function More.frame(p)
 stopWalk()
-if S.focus and N("eR",p,0)<99.9 then fillFocus()end
+if S.focus and N("eT",p,0)<99.9 then fillFocus()end
 aimSlow()
 local v=car()
 if flown and(not live.fly or flown~=v)then landCar()end
 if live.fly and v and not live.noclip then
 flown=v
-N("g3",v,false)
+N("g5",v,false)
 local go=ask and 0 or(down("W")*45 - down("S")*15)*(input.is_down("SHIFT")and 2.5 or 1)
 local d=lookWay()
 speedTo(v,d.x*go,d.y*go,d.z*go)
 end
 if S.carKeys and v and not ask then
 if input.just_pressed("J")then
-local f,s=N("aN",v),N("aU",v)
+local f,s=N("aO",v),N("aV",v)
 More.vx,More.vy=f.x*s,f.y*s
 hop(v)
 end
 if input.just_pressed("K")then
-N("g1",v,N("aU",v)+20.0,false)
+N("g3",v,N("aV",v)+20.0,false)
 end
 end
 if fun.meteor and now>=nextMeteor then
@@ -4169,7 +4172,7 @@ local c,a,d=where(p),math.random()*6.283,14+math.random()*35
 local x,y=c.x+math.cos(a)*d,c.y+math.sin(a)*d
 local z=groundAt(x,y)
 if not z or math.abs(z - c.z)>40 then z=c.z end
-N("bK",{x=x,y=y,z=z},2,1.0,true,false,0.4)
+N("bL",{x=x,y=y,z=z},2,1.0,true,false,0.4)
 end
 if now<nextFun then return end
 nextFun=now+200
@@ -4204,51 +4207,51 @@ if S.stamina then
 if tireless~=p then OFF.stamina()end
 tireless=p
 setTireless(p,true)
-N("e7",p,100.0)
+N("e9",p,100.0)
 end
 if S.regen and alive(p)then
-local h,most=N("aP",p)or 0,N("aQ",p,false)or 0
-if h>0 and h<most then N("bC",p,math.min(h+5,most),nil,false,false)end
+local h,most=N("aQ",p)or 0,N("aR",p,false)or 0
+if h>0 and h<most then N("bD",p,math.min(h+5,most),nil,false,false)end
 end
 if S.armour then fillArmour()end
 if S.breath then
-N("eS",0,true)
-N("dV",p,FLAG.drowns,false)
+N("eU",0,true)
+N("dX",p,FLAG.drowns,false)
 end
 if S.belt then
-N("dV",p,FLAG.belt,true)
-N("dR",p,1)
+N("dX",p,FLAG.belt,true)
+N("dT",p,1)
 end
 if S.clean then cleanUp()end
 if S.indoors then
-if not v and N("bZ",N("bY",p)or 0)then
-N("dZ",p,3.0)
+if not v and N("c0",N("bZ",p)or 0)then
+N("e1",p,3.0)
 wasDriving=true
 elseif wasDriving then
 OFF.indoors()
 wasDriving=false
 end
 end
-if S.zones then N("eT")end
-if S.carClean and v then N("fV",v,0.0)end
+if S.zones then N("eV")end
+if S.carClean and v then N("fX",v,0.0)end
 end
 function More.off()
 table.clear(fun)
 live.fly=false
 landCar()
-if slowed then N("cI",1.0)slowed=false end
+if slowed then N("cJ",1.0)slowed=false end
 if(live.snow or 1)~=1 then setSnow(1)end
-if(live.wet or 1)~=1 then N("cM")end
-if(live.waves or 1)~=1 then N("hQ",-1,false)end
-if(live.wind or 1)~=1 then N("cL",-1.0)end
-if(live.waves or 1)~=1 then N("hP",1.0)end
-if(live.flood or 1)~=1 then N("hR",0.0)end
-if live.night then N("bT",false)end
-if live.heat then N("bV",false)end
+if(live.wet or 1)~=1 then N("cN")end
+if(live.waves or 1)~=1 then N("hS",-1,false)end
+if(live.wind or 1)~=1 then N("cM",-1.0)end
+if(live.waves or 1)~=1 then N("hR",1.0)end
+if(live.flood or 1)~=1 then N("hT",0.0)end
+if live.night then N("bU",false)end
+if live.heat then N("bW",false)end
 if S.traffic~=3 then
-N("gR",1.0)
-N("fP",true)
-N("fO",true)
+N("gT",1.0)
+N("fR",true)
+N("fQ",true)
 end
 live.wet,live.snow,live.wind,live.waves,live.flood,live.night,live.heat=1,1,1,1,1,false,false
 end
@@ -4283,7 +4286,7 @@ local function tidyCar(e)
 if e==mine or e==last or e==lastCar or not More.ambient(e)or distance(where(e),home_)>130 then return end
 local empty,keepIt=true,false
 for seat=-1,2 do
-local ped=N("fF",e,seat)
+local ped=N("fH",e,seat)
 if there(ped)then
 empty=false
 if ped==me()or isGuard(ped)or not More.ambient(ped)then keepIt=true end
@@ -4292,31 +4295,31 @@ end
 if keepIt then return end
 if empty then return vh.delete_entity(e)end
 for seat=-1,2 do
-local ped=N("fF",e,seat)
+local ped=N("fH",e,seat)
 if there(ped)then vh.delete_entity(ped)end
 end
 end
 local function tidyPed(e)
 if e==me()or isGuard(e)or not More.ambient(e)or distance(where(e),home_)>130 then return end
-if not N("dB",e,false,false,false)then vh.delete_entity(e)end
+if not N("dC",e,false,false,false)then vh.delete_entity(e)end
 end
 local function dress(e)
 local shade=F.shade==3 or F.shade==2 and e~=mine
 local want=(shade and 10 or 0)+(e~=mine and F.cars or 1)
 if want~=(set[e] or 1)then
-N("g6",e,shade and 0 or 3)
-N("g8",e,CARLOD[want % 10])
+N("g8",e,shade and 0 or 3)
+N("gA",e,CARLOD[want % 10])
 end
 seen[e]=want~=1 and want or nil
 end
 function Fast.clean(all)
 local c=where(me())
-N("bR",c,150.0)
-if all then N("bS",c,150.0)end
+N("bS",c,150.0)
+if all then N("bT",c,150.0)end
 local n=0
-if not N("hD")then
+if not N("hF")then
 for _,x in ipairs(More.around(c,150))do
-if n<20 and(all or x.d>25)and N("b0",x.e)and More.ambient(x.e)then
+if n<20 and(all or x.d>25)and N("b1",x.e)and More.ambient(x.e)then
 vh.delete_entity(x.e)
 n+=1
 end
@@ -4326,7 +4329,7 @@ return n
 end
 local fps,level,calm,hold,since,frames,sum,count=nil,0,0,10000,nil,0,0,0
 local function measure()
-local n=N("cE")or 0
+local n=N("cF")or 0
 if since and now - since<500 then return end
 local passed=since and now - since or 0
 if passed>0 and passed<1500 and n>frames then
@@ -4352,11 +4355,11 @@ local function lights(on,what)
 if on~=(held[what] or false)or on and now>=nextHold then
 held[what]=on
 if what=="far" then
-N("bN",on)
+N("bO",on)
 else
 local run=not on and S.traffic~=1
-N("fP",run)
-N("fO",run)
+N("fR",run)
+N("fQ",run)
 end
 end
 end
@@ -4371,18 +4374,18 @@ Gfx.scale=level>0 and k or nil
 local parked=PARKED[F.parked or 1]
 if level>0 then
 local cars=DENSITY[S.traffic]*(1 - level*0.08)
-N("fU",cars)
-N("fQ",cars)
-N("gS",cars)
+N("fW",cars)
+N("fS",cars)
+N("gU",cars)
 parked=math.min(parked,1 - level*0.08)
 end
-if parked<1 then N("fN",math.min(parked,DENSITY[S.traffic]))end
+if parked<1 then N("fP",math.min(parked,DENSITY[S.traffic]))end
 lights(F.far or false,"far")
 lights(F.rail or false,"rail")
 if now>=nextHold then nextHold=now+2000 end
 local busy_=(F.shade or 1)>1 or(F.cars or 1)>1 or next(set)~=nil or next(seen)~=nil
 if busy_ or S.traffic==1 or S.people==1 then
-home_,mine,last=where(me()),car(),N("eF")
+home_,mine,last=where(me()),car(),N("eH")
 if(busy_ or S.traffic==1)and now>=nextCars then
 nextCars=now+1000
 each(1,function(e)
@@ -4484,42 +4487,42 @@ end
 return out
 end
 local function clear(c,list)
-for _,tag in ipairs(tags(list))do N("cU",c,tag)end
+for _,tag in ipairs(tags(list))do N("cV",c,tag)end
 end
 local function collection()
-local c=N("cV")
+local c=N("cW")
 if not c or c % 65536==65535 then return nil end
 return c
 end
-local function free(c)N("cT",c)end
+local function free(c)N("cU",c)end
 local function listOf(c)
 local out={}
 for i=0,199 do
-local one=N("h5",c,i)
+local one=N("h7",c,i)
 if not one or one=="0x0000000000000000" then break end
 out[i+1]=one
 end
 return out
 end
 local function loadLook(c)
-if not N("hE",c)then return nil end
+if not N("hG",c)then return nil end
 for _=1,60 do
-local look=N("cO",c)
-if look and N("cR",look)then return look end
+local look=N("cP",c)
+if look and N("cS",look)then return look end
 WAIT(50)
 end
 return nil
 end
-local function wear(ped,look)N("c1",ped,look,false)end
+local function wear(ped,look)N("c2",ped,look,false)end
 local function dress(ped,list,change)
 local c=collection()
 if not c then return false end
 local ok,done=pcall(function()
 local missing=0
 for _,one in ipairs(list)do
-if not N("cS",c,one)then missing+=1 end
+if not N("cT",c,one)then missing+=1 end
 end
-if #list==0 then N("cN",ped,c)end
+if #list==0 then N("cO",ped,c)end
 if change and change(c)==false then return false end
 local look=loadLook(c)
 if not look or me()~=ped then return false end
@@ -4538,7 +4541,7 @@ local ped=me()
 if not alive(ped)then return nil end
 local c=collection()
 if not c then return nil end
-local look=N("cN",ped,c)and loadLook(c)
+local look=N("cO",ped,c)and loadLook(c)
 if not look then
 free(c)
 return nil
@@ -4555,12 +4558,12 @@ done=function(st)free(st.c)end,
 local function first(st)if not own[st.ped] then own[st.ped]=st.list end end
 local function kitOf(hash)
 local info=buffer.create(128)
-local kit=N("c3",hash,info)and buffer.readu32(info,0x18)or 0
+local kit=N("c4",hash,info)and buffer.readu32(info,0x18)or 0
 return string.format("0x44E21C90%08X",kit~=0 and kit or hash)
 end
 local function insertPiece(c,cat,hash)
 clear(c,PLACES[cat])
-return N("cS",c,kitOf(hash))
+return N("cT",c,kitOf(hash))
 end
 local function tryPiece(st,item)
 st.on=nil
@@ -4594,7 +4597,7 @@ local ped=closestPed(where(st.ped),15.0)
 if not ped or ped==st.ped or not there(ped)then return false end
 local c=collection()
 if not c then return false end
-local list=N("cN",ped,c)and listOf(c)or{}
+local list=N("cO",ped,c)and listOf(c)or{}
 free(c)
 if #list==0 or not dress(st.ped,list)then
 wear(st.ped,st.look)
@@ -4612,10 +4615,10 @@ if #outfits>=12 then return note("Mehr als 12 passen nicht, lösche erst eins")e
 local ped=me()
 local c=collection()
 if not c then return note(lot.none)end
-local list=N("cN",ped,c)and listOf(c)or{}
+local list=N("cO",ped,c)and listOf(c)or{}
 free(c)
 if #list==0 then return note(lot.none)end
-local male=N("dE",ped)
+local male=N("dF",ped)
 askText("Name des Outfits","",function(text)
 table.insert(outfits,{name=text,male=male,list=list})
 store.set("outfits",outfits)
@@ -4630,7 +4633,7 @@ store.set("outfits",outfits)
 buildOutfits()
 end)
 end
-local male=N("dE",me())
+local male=N("dF",me())
 for _,o in ipairs(outfits)do
 if o.male==male then
 push(p,{kind="action",label=o.name,list=o.list,lot=lot,try=tryList,keep=keepPiece})
@@ -4670,7 +4673,7 @@ local p=newPage(title)
 p.look=LOOK[cat]
 pages[cat]=p
 p.enter=function()
-local who=N("dE",me())and 1 or 2
+local who=N("dF",me())and 1 or 2
 if p.who==who then return end
 local rows=pieces(cat,who)
 p:clear()
@@ -4689,7 +4692,7 @@ end
 end
 local function randomOutfit(st,item)
 st.on=nil
-local who=N("dE",st.ped)and 1 or 2
+local who=N("dF",st.ped)and 1 or 2
 local wish={}
 for _,cat in ipairs({who==1 and math.random()<0.6 and 1 or who==2 and math.random()<0.3 and 9 or 1,11,16,18,21})do
 if not(cat==11 and wish[1] and wish[1][1]==9)and(cat<17 or math.random()<0.5)then
@@ -4733,18 +4736,18 @@ end
 end
 local morph={}
 local function park(e,on)
-if on then N("f4",e,false,true)end
-N("dI",e,on)
-N("aK",e,on)
-N("bD",e,on)
-N("b6",e,not on,not on,false)
-N("bH",e,not on)
+if on then N("f6",e,false,true)end
+N("dK",e,on)
+N("aL",e,on)
+N("bE",e,on)
+N("b7",e,not on,not on,false)
+N("bI",e,not on)
 if not on then
-N("b9",e,true)
 N("bA",e,true)
+N("bB",e,true)
 end
 end
-local function change(e)return N("eQ",0,e,true,false,false)end
+local function change(e)return N("eS",0,e,true,false,false)end
 local function restore(quick)
 local orig,ped,now_=morph.orig,morph.ped,me()
 if not orig then return false end
@@ -4756,10 +4759,10 @@ end
 morph.busy=true
 if now_~=orig then
 local at=car()and ahead(2.5,0)or where(now_)
-local dir=N("aO",now_)
+local dir=N("aP",now_)
 if now_==ped then
 put(orig,at)
-N("bB",orig,dir)
+N("bC",orig,dir)
 change(orig)
 for _=1,quick and 0 or 60 do
 if me()==orig then break end
@@ -4768,7 +4771,7 @@ end
 end
 end
 park(orig,false)
-N("eM",0,true,0)
+N("eO",0,true,0)
 if ped and me()~=ped then vh.delete_entity(ped)end
 morph.busy=false
 if not quick and me()==ped and there(ped)then
@@ -4796,15 +4799,15 @@ st.at=ahead(0,2.5)
 local ped=key and vh.spawn_ped(key,st.at,facing()+math.pi)
 if not ped then return false end
 st.ped,st.on=ped,item
-N("dI",ped,true)
-N("bD",ped,true)
-N("aK",ped,true)
-N("b6",ped,false,false,false)
-N("b2",ped,120,false)
+N("dK",ped,true)
+N("bE",ped,true)
+N("aL",ped,true)
+N("b7",ped,false,false,false)
+N("b3",ped,120,false)
 return true
 end
 local function keepPerson(st,item)
-if N("hD")then
+if N("hF")then
 note("Nicht während einer Mission")
 return false
 end
@@ -4834,7 +4837,7 @@ park(old,true)
 end
 morph.ped=new
 park(new,false)
-N("eM",0,true,0)
+N("eO",0,true,0)
 morph.busy=false
 note("Du bist jetzt " .. item.label .. ". Vor dem Speichern zurückverwandeln")
 return true
@@ -4860,42 +4863,42 @@ local shot={speed=3,zoom=5,hints=true}
 local function gameHud(on)
 if shot.hidden==not on then return end
 shot.hidden=not on
-N("bX",on)
+N("bY",on)
 end
 local FLY={2,6,15,40,120}
 local ZOOM={15,25,35,45,55,70,90,110}
-local function camPlace(v)return N("f1",v,{x=0,y=0,z=0})end
+local function camPlace(v)return N("f3",v,{x=0,y=0,z=0})end
 local function camOff(quick)
 local cam=shot.cam
 if not cam then return end
 shot.cam,hud.cam,shot.play=nil,nil,nil
 gameHud(true)
-N("a9",false,true,quick and 0 or 250,true,false,0)
-if N("a4",cam)then
-N("aA",cam,false)
-N("a2",cam,false)
+N("aA",false,true,quick and 0 or 250,true,false,0)
+if N("a5",cam)then
+N("aB",cam,false)
+N("a3",cam,false)
 end
-N("eW")
+N("eY")
 local e=shot.held
 shot.held=nil
 if not there(e)then return end
 if quick then
-N("aK",e,false)
+N("aL",e,false)
 else
 later(function()
 for _=1,60 do
-if N("aW",e)then break end
+if N("aX",e)then break end
 WAIT(100)
 end
-if there(e)and not shot.cam then N("aK",e,false)end
+if there(e)and not shot.cam then N("aL",e,false)end
 end)
 end
 end
 local pose={}
 local function show_(cam,always)
-if always or not N("a8",cam)then
-N("aA",cam,true)
-N("a9",true,false,0,true,false,0)
+if always or not N("a9",cam)then
+N("aB",cam,true)
+N("aA",true,false,0,true,false,0)
 end
 end
 local DOOR,PLASTER={"prop_am_door_ufo_black_to_black_01a"},{"prop_am_wall_plaster_clean_tall_mid_01a"}
@@ -4918,20 +4921,20 @@ local dark_=nil
 local function dark(on)
 local EV=vise.joaat("postfx_exposure")
 if on and not dark_ then
-local ev,held=N("h6",EV),{}
+local ev,held=N("h8",EV),{}
 dark_={held=held,ev=ev and ev==ev and math.abs(ev)<20 and ev or nil}
 for _,name in ipairs(OFF)do
-if N("hJ",vise.joaat(name),0)then table.insert(held,name)end
+if N("hL",vise.joaat(name),0)then table.insert(held,name)end
 end
 vise.log(string.format("NEON Trainer: dunkel mit %d von %d Lichtwerten, Belichtung %s",#held,#OFF,tostring(dark_.ev)))
 elseif not on and dark_ then
-for _,name in ipairs(dark_.held)do N("gX",vise.joaat(name))end
-if dark_.ev then N("gX",EV)end
+for _,name in ipairs(dark_.held)do N("gZ",vise.joaat(name))end
+if dark_.ev then N("gZ",EV)end
 dark_=nil
 end
 if on and dark_.ev and dark_.light~=view.light then
 dark_.light=view.light
-N("hJ",EV,dark_.ev+GLOW_[view.light][3])
+N("hL",EV,dark_.ev+GLOW_[view.light][3])
 end
 end
 local wall={}
@@ -4946,7 +4949,7 @@ local function sizeOf(key)
 if not key then return nil end
 if not sizes[key] then
 local a,b=buffer.create(32),buffer.create(32)
-N("cH",key,a,b)
+N("cI",key,a,b)
 local function at(i)return buffer.readf32(a,i),buffer.readf32(b,i)end
 local x0,x1=at(0)
 local y0,y1=at(4)
@@ -4958,7 +4961,7 @@ end
 return sizes[key]
 end
 local function gunOf(ped)
-local e=N("hT",ped,0)
+local e=N("hV",ped,0)
 return there(e)and e or nil
 end
 local function wallOff()
@@ -4972,24 +4975,24 @@ for i=2,#WALLS[n] do
 local name,radius=WALLS[n][i][1],WALLS[n][i][2]
 local c,key=pose.c or where(me()),vise.mm3_64(name)
 if not pose.gun or view.wall~=n then break end
-N("f0",key)
-local e=tracked("gY",key,{x=c.x,y=c.y,z=c.z - 3},false)
 N("f2",key)
+local e=tracked("h0",key,{x=c.x,y=c.y,z=c.z - 3},false)
+N("f4",key)
 if not e then
 vise.log("NEON Trainer: Hintergrund " .. name .. " kam nicht")
 continue
 end
-N("b3",e,true,true)
+N("b4",e,true,true)
 if not pose.gun or view.wall~=n then
 vh.delete_entity(e)
 break
 end
-N("b6",e,false,false,false)
-N("aK",e,true)
+N("b7",e,false,false,false)
+N("aL",e,true)
 local d=sizeOf(key)or{mid={x=0,y=0,z=0},s=radius and{x=0.057,y=0.057,z=0.057}or{x=3,y=0.2,z=3}}
 local k=radius and radius*2/d.s.z or math.clamp(6/math.min(math.max(d.s.x,d.s.y),d.s.z),1,8)
-N("cX",e,k)
-N("bH",e,true)
+N("cY",e,k)
+N("bI",e,true)
 table.insert(wall,{e=e,k=k,d=d,r=radius})
 vise.log(string.format("NEON Trainer: Hintergrund %s, Größe %.2f %.2f %.2f, mal %.1f",name,d.s.x,d.s.y,d.s.z,k))
 end
@@ -4998,18 +5001,18 @@ end)
 end
 local function body(ped,gun,hide)
 if hide then
-N("b2",ped,0,false)
+N("b3",ped,0,false)
 else
-N("b1",ped)
-if not S.invisible then N("bH",ped,true)end
+N("b2",ped)
+if not S.invisible then N("bI",ped,true)end
 end
 for i=1,14 do
-local e=N("hT",ped,i)
-if there(e)and e~=gun and e~=ped then N("bH",e,not hide)end
+local e=N("hV",ped,i)
+if there(e)and e~=gun and e~=ped then N("bI",e,not hide)end
 end
 if gun then
-N("b1",gun)
-N("bH",gun,true)
+N("b2",gun)
+N("bI",gun,true)
 end
 end
 local function poseOff(quick)
@@ -5020,13 +5023,13 @@ if there(pose.ped)then body(pose.ped,gunOf(pose.ped),false)end
 wallOff()
 dark(false)
 gameHud(true)
-N("cI",SPEED[live.slow])
+N("cJ",SPEED[live.slow])
 hud.stage=nil
 end
-N("a9",false,true,quick and 0 or 250,true,false,0)
-N("aA",pose.cam,false)
-N("a2",pose.cam,false)
-if there(pose.ped)then N("aK",pose.ped,false)end
+N("aA",false,true,quick and 0 or 250,true,false,0)
+N("aB",pose.cam,false)
+N("a3",pose.cam,false)
+if there(pose.ped)then N("aL",pose.ped,false)end
 pose,hud.pose={},nil
 end
 local FOCUS={all={0,2.9},top={0.3,1.7},legs={-0.4,1.9},feet={-0.8,1.2},face={0.66,0.85},hand={0.05,1.3}}
@@ -5043,7 +5046,7 @@ local gun=gunOf(ped)
 if not gun then return end
 block(BLOCK_TYPING)
 block(BLOCK_ALL)
-if now - pose.born>350 then N("cI",0.01)end
+if now - pose.born>350 then N("cJ",0.01)end
 if not ask then
 if input.just_pressed("L")then
 view.light=view.light % #GLOW_+1
@@ -5062,12 +5065,12 @@ body(ped,gun,true)
 end
 dark(true)
 local size=sizeOf(vh.model_key(gun))or{mid={x=0,y=0,z=0},s={x=0.5,y=0.1,z=0.2}}
-local function at(x,y,z)return N("aV",gun,{x=x,y=y,z=z})end
+local function at(x,y,z)return N("aW",gun,{x=x,y=y,z=z})end
 local o=at(0,0,0)
 local long,up=size.s.x>=size.s.y and at(1,0,0)or at(0,1,0),at(0,0,1)
 long,up=unit(add(long,o,-1)),unit(add(up,o,-1))
 if not long or not up then
-local a=N("aO",ped)
+local a=N("aP",ped)
 long,up={x=-math.sin(a),y=math.cos(a),z=0},{x=0,y=0,z=1}
 end
 local c=at(size.mid.x,size.mid.y,size.mid.z)
@@ -5097,11 +5100,11 @@ else
 rot.y,rot.z=math.atan2(-right.z,top.z),math.atan2(-fwd.x,fwd.y)
 end
 pose.eye,pose.rot=eye,rot
-N("aB",pose.cam,eye,false)
-N("aD",pose.cam,rot,2,false)
+N("aC",pose.cam,eye,false)
+N("aE",pose.cam,rot,2,false)
 show_(pose.cam,true)
 gameHud(false)
-N("bX",false)
+N("bY",false)
 if wall.n~=view.wall and not wall.busy then
 wallOff()
 wallOn(view.wall)
@@ -5112,20 +5115,20 @@ local m,k=x.d.mid,x.k
 if x.r then
 put(x.e,add(add(eye,fwd,d+0.3+x.r),m,-k))
 else
-N("bF",x.e,x.d.s.x>=x.d.s.y and rot or{x=0,y=0,z=rot.z+math.pi/2},2,true)
+N("bG",x.e,x.d.s.x>=x.d.s.y and rot or{x=0,y=0,z=rot.z+math.pi/2},2,true)
 local thick=math.min(x.d.s.x,x.d.s.y)*k/2
 put(x.e,add(add(add(eye,fwd,d+0.3+i*0.05+thick - m.y*k),top,-m.z*k),right,-m.x*k))
 end
 end
 end
 local k,far=GLOW_[view.light][2],d*0.75+wide*0.5+0.1
-local function lamp(b,t,l,power)N("bO",add(add(add(c,back,b*d),top,t*d),right,l*d),236,240,255,far,power*k)end
+local function lamp(b,t,l,power)N("bP",add(add(add(c,back,b*d),top,t*d),right,l*d),236,240,255,far,power*k)end
 lamp(0.45,0.75,-0.15,3.0)
 lamp(0.8,0.05,0.3,0.8)
 lamp(-0.15,0.6,0.25,1.6)
 if not pose.seen and now - pose.born>1000 then
 pose.seen=true
-vise.log(string.format("NEON Trainer: Waffenkamera %.1f m daneben, Waffe %.2f %.2f %.2f",distance(N("a5"),eye),size.s.x,size.s.y,size.s.z))
+vise.log(string.format("NEON Trainer: Waffenkamera %.1f m daneben, Waffe %.2f %.2f %.2f",distance(N("a6"),eye),size.s.x,size.s.y,size.s.z))
 end
 local sideways=S.side==2 and -1 or 1
 local cx,half,tall=0.5+sideways*0.061,wide/(1.473*d)/2,size.s.z/(0.828*d)/2
@@ -5141,20 +5144,20 @@ if not pose.cam then
 if shot.cam or live.noclip or car()or not alive(ped)or pose.broken then return end
 local f=FOCUS[want] or FOCUS.hand
 pose={ped=ped,page=p,turn=facing()+0.25,tilt=0.05,h=f[1],d=f[2],toH=f[1],toD=f[2],time=now}
-pose.mouse=N("a7",2)
+pose.mouse=N("a8",2)
 if want=="gun" and gunOf(ped)then
 pose.gun,pose.born,pose.hid=true,now,0
 end
 local at,rot=posePlace(ped)
-local cam=N("a1",vise.joaat("DEFAULT_SCRIPTED_CAMERA"),at,rot,45,true,2)
+local cam=N("a2",vise.joaat("DEFAULT_SCRIPTED_CAMERA"),at,rot,45,true,2)
 if not cam or cam==0 or cam==-1 then
 pose={broken=true}
 return
 end
 pose.cam=cam
-N("aA",cam,true)
-N("a9",true,not pose.gun,pose.gun and 0 or 250,true,false,0)
-N("aK",ped,true)
+N("aB",cam,true)
+N("aA",true,not pose.gun,pose.gun and 0 or 250,true,false,0)
+N("aL",ped,true)
 end
 if pose.page~=p then
 local f=FOCUS[want] or{pose.toH,pose.toD}
@@ -5164,7 +5167,7 @@ local dt=math.clamp((now - pose.time)/1000,0.001,0.1)
 pose.time=now
 if pose.gun then return gunFrame(ped,dt)end
 block(BLOCK_TYPING)
-local look=N("a7",2)
+local look=N("a8",2)
 pose.turn+=turned(look.z,pose.mouse.z)
 pose.tilt -=turned(look.x,pose.mouse.x)
 pose.mouse=look
@@ -5179,8 +5182,8 @@ local k=1 - math.exp(-9*dt)
 pose.h+=(pose.toH - pose.h)*k
 pose.d+=(pose.toD - pose.d)*k
 local at,rot=posePlace(ped)
-N("aB",pose.cam,at,false)
-N("aD",pose.cam,rot,2,false)
+N("aC",pose.cam,at,false)
+N("aE",pose.cam,rot,2,false)
 show_(pose.cam)
 hud.pose={"ANSEHEN","A und D oder Maus: drehen","R und F: ran und weg     W und S: hoch und runter"}
 end
@@ -5190,7 +5193,7 @@ local mine,off=store.get("tattoos",{["1"]={},["2"]={}}),store.get("tattoos_weg",
 local names,count={},{}
 local top_,worn,found_=newPage("Tattoos"),newPage("Angelegte Tattoos"),newPage("Gefundene Tattoos")
 local groups={{"Alle Tattoos","."},{"A bis C","^[%dA-C]"},{"D bis F","^[D-F]"},{"G bis K","^[G-K]"},{"L bis P","^[L-P]"},{"Q bis S","^[Q-S]"},{"T bis Z","^[T-Z]"},{"Patchwork","Patchwork"}}
-local function who(ped)return N("dE",ped)and 1 or 2 end
+local function who(ped)return N("dF",ped)and 1 or 2 end
 local function id(kit)return string.upper(string.sub(kit,-8))end
 local function set(list)
 local out={}
@@ -5230,7 +5233,7 @@ st.bare=st.list
 local ok=dress(ped,compose(st.list,ped),function(c)
 for cat=1,29 do clear(c,PLACES[cat])end
 for _,x in ipairs(SWIM[who(ped)])do
-if not N("cS",c,kitOf(x[2]))then return false end
+if not N("cT",c,kitOf(x[2]))then return false end
 end
 st.bare=listOf(c)
 return #st.bare>0
@@ -5255,7 +5258,7 @@ valid=function(st)return Tat.base~=nil and me()==st.ped end,back=lot.back,done=l
 local function try(st,item)
 st.on=nil
 local kit,have=kitOf(item.ids[item.value]),compose(Tat.base.bare,st.ped)
-local ok=dress(st.ped,have,function(c)return set(have)[id(kit)] or N("cS",c,kit)end)
+local ok=dress(st.ped,have,function(c)return set(have)[id(kit)] or N("cT",c,kit)end)
 if ok then st.on,st.value=item,item.value else wear(st.ped,st.look)end
 return ok
 end
@@ -5404,12 +5407,12 @@ if ped~=Tat.ped then Tat.ped,Tat.tries,Tat.next=ped,0,now+8000 end
 if now<Tat.next or Tat.base or Tat.busy or menu.open or morph.orig or Tat.tries>=3 or not alive(ped)then return end
 Tat.next=now+20000
 local w=tostring(who(ped))
-if #mine[w]==0 or store.get("tattoos_aus",false)or N("hD")then return end
+if #mine[w]==0 or store.get("tattoos_aus",false)or N("hF")then return end
 later(function()
 if Tat.base or menu.open or me()~=ped then return end
 local c=collection()
 if not c then return end
-local list=N("cN",ped,c)and listOf(c)or{}
+local list=N("cO",ped,c)and listOf(c)or{}
 free(c)
 if #list==0 then return end
 local have,missing=set(list),false
@@ -5439,15 +5442,15 @@ local function camOn()
 if shot.cam then return end
 poseOff(true)
 if live.noclip then return note("Schalte zuerst No-Clip aus")end
-shot.at=N("a6")
-shot.rot=N("a7",2)
+shot.at=N("a7")
+shot.rot=N("a8",2)
 shot.look,shot.fov,shot.v=shot.rot,ZOOM[shot.zoom],{x=0,y=0,z=0}
-local cam=N("a1",vise.joaat("DEFAULT_SCRIPTED_CAMERA"),shot.at,shot.rot,shot.fov,true,2)
+local cam=N("a2",vise.joaat("DEFAULT_SCRIPTED_CAMERA"),shot.at,shot.rot,shot.fov,true,2)
 if not cam or cam==0 or cam==-1 then return note("Die Kamera geht gerade nicht")end
 shot.cam,shot.held,shot.time=cam,car()or me(),now
-N("aA",cam,true)
-N("a9",true,true,250,true,false,0)
-N("aK",shot.held,true)
+N("aB",cam,true)
+N("aA",true,true,250,true,false,0)
+N("aL",shot.held,true)
 menu.open=false
 end
 local function both(a,b)return(input.is_down(a)and 1 or 0)-(input.is_down(b)and 1 or 0)end
@@ -5456,13 +5459,13 @@ Tat.frame()
 poseFrame()
 local cam=shot.cam
 if not cam then return end
-if not there(me())or N("b0",me())or not N("a4",cam)then return camOff()end
+if not there(me())or N("b1",me())or not N("a5",cam)then return camOff()end
 local dt=math.clamp((now - shot.time)/1000,0.001,0.1)
 shot.time=now
 block(BLOCK)
 block(BLOCK_TYPING)
 local riding=Play.ride(dt)
-local look,r=N("a7",2),shot.rot
+local look,r=N("a8",2),shot.rot
 local function turned(a,b)return(a - b+math.pi)%(2*math.pi)- math.pi end
 local pitch,roll,yaw=r.x+turned(look.x,shot.look.x),r.y,r.z+turned(look.z,shot.look.z)
 shot.look=look
@@ -5474,9 +5477,9 @@ yaw+=both("LEFT","RIGHT")*1.5*dt
 if input.just_pressed("BACK")then return camOff()end
 if input.just_pressed("ENTER")then
 local e,to,dir=shot.held,shot.at,yaw
-N("eZ",to)
+N("f1",to)
 put(e,to)
-N("bB",e,dir)
+N("bC",e,dir)
 return camOff()
 end
 end
@@ -5493,12 +5496,12 @@ local k,v,at=1 - math.exp(-8*dt),shot.v,shot.at
 v={x=v.x+(-sz*cx*f+cz*s - v.x)*k,y=v.y+(cz*cx*f+sz*s - v.y)*k,z=v.z+(sx*f+u - v.z)*k}
 at={x=at.x+v.x*dt,y=at.y+v.y*dt,z=at.z+v.z*dt}
 if riding then at=shot.at else shot.v,shot.at,shot.rot=v,at,{x=pitch,y=roll,z=yaw}end
-N("aB",cam,at,false)
-N("aD",cam,shot.rot,2,false)
-N("aC",cam,shot.fov)
+N("aC",cam,at,false)
+N("aE",cam,shot.rot,2,false)
+N("aD",cam,shot.fov)
 show_(cam)
 gameHud(shot.hints and not riding)
-N("f1",at,v)
+N("f3",at,v)
 hud.cam=shot.hints and not riding and{"FREIE KAMERA","W A S D fliegen, Leertaste hoch, Strg runter, Umschalt schneller","Maus oder Pfeile: umsehen     Q E: kippen     C: gerade",
 "R F: Zoom     Enter: hierher teleportieren","Fahrt: V Punkt setzen     N Punkt löschen     B abspielen","X: alle Anzeigen aus und an     Rücktaste: beenden"}or nil
 end
@@ -5557,13 +5560,13 @@ local broken,tested=store.get("wmodrisk",nil)~=nil,false
 if broken then vise.log("NEON Trainer: Waffen-Mods sind aus, der letzte Versuch hat das Spiel beendet")end
 local out=buffer.create(16)
 local function held()
-if not N("hS",me(),out,0,false)then return nil end
+if not N("hU",me(),out,0,false)then return nil end
 local hash=buffer.readu32(out,0)
-local e=N("hT",me(),0)
+local e=N("hV",me(),0)
 if hash==0 or not there(e)then return nil end
 return hash,e
 end
-local function has(e,part)return N("i3",e,part)end
+local function has(e,part)return N("i5",e,part)end
 local function stick(e,part)
 if broken then return end
 local list=buffer.create(64)
@@ -5575,7 +5578,7 @@ if not tested then
 store.set("wmodrisk",true)
 vise.log(string.format("NEON Trainer: erster Waffen-Mod %08X",part))
 end
-local ok=N("i0",e,list)
+local ok=N("i2",e,list)
 if not tested then
 tested=true
 WAIT(700)
@@ -5583,7 +5586,7 @@ store.set("wmodrisk",nil)
 vise.log("NEON Trainer: Waffen-Mod angenommen: " .. tostring(ok).. ", sitzt: " .. tostring(there(e)and has(e,part)))
 end
 end
-local function drop(e,part)N("i7",e,part)end
+local function drop(e,part)N("i9",e,part)end
 local function change(st,part)
 local hash,e=held()
 if hash~=st.hash then return false end
@@ -5752,14 +5755,14 @@ local shot,camOn,sizeOf,add=Studio.shot,Studio.camOn,Studio.sizeOf,Studio.add
 local function sub(a,b)return{x=a.x - b.x,y=a.y - b.y,z=a.z - b.z}end
 local function flat(a,b)return math.sqrt((a.x - b.x)^ 2+(a.y - b.y)^ 2)end
 local function ray(from,to,skip)
-local id=N("eV",from,to,-1,skip,7)
+local id=N("eX",from,to,-1,skip,7)
 local hit,at,normal,e=buffer.create(16),buffer.create(32),buffer.create(32),buffer.create(16)
-if N("eU",id,hit,at,normal,e,false)~=2 or buffer.readu8(hit,0)==0 then return nil end
+if N("eW",id,hit,at,normal,e,false)~=2 or buffer.readu8(hit,0)==0 then return nil end
 return{x=buffer.readf32(at,0),y=buffer.readf32(at,4),z=buffer.readf32(at,8)},buffer.readstring(e,0,16)
 end
 Play.ray=ray
 local function eyes()
-local c,r=N("a6"),N("a7",2)
+local c,r=N("a7"),N("a8",2)
 return c,{x=-math.sin(r.z)*math.cos(r.x),y=math.cos(r.z)*math.cos(r.x),z=math.sin(r.x)},r
 end
 local function aimRay(range)
@@ -5768,7 +5771,7 @@ local to=add(c,d,range)
 local at,e=ray(c,to,me())
 return at,e,to
 end
-local function speedOf(e,x,y,z)N("bG",e,{x=x,y=y,z=z})end
+local function speedOf(e,x,y,z)N("bH",e,{x=x,y=y,z=z})end
 local last=0
 local function step()
 local dt=math.clamp((now - last)/1000,0.001,0.1)
@@ -5781,19 +5784,19 @@ local saved=store.get("bauten",{})
 local function make(model,at)
 local key=vise.mm3_64(model)
 if not load(key)then return nil end
-local e=tracked("gY",key,at,false)
-N("f2",key)
-if e then N("b3",e,true,true)end
+local e=tracked("h0",key,at,false)
+N("f4",key)
+if e then N("b4",e,true,true)end
 return e,key
 end
 local function settle(x)
 put(x.e,x.at)
-N("bF",x.e,x.rot,2,true)
-N("b1",x.e)
-N("bH",x.e,true)
-N("b6",x.e,true,true,false)
-N("aK",x.e,not x.loose)
-if x.loose then N("b9",x.e,true)end
+N("bG",x.e,x.rot,2,true)
+N("b2",x.e)
+N("bI",x.e,true)
+N("b7",x.e,true,true,false)
+N("aL",x.e,not x.loose)
+if x.loose then N("bA",x.e,true)end
 table.insert(Bau.all,x)
 end
 local lot
@@ -5811,10 +5814,10 @@ st.e=nil
 local c=where(me())
 local e,key=make(item.model,{x=c.x,y=c.y,z=c.z+1})
 if not e then return false end
-N("b6",e,false,false,false)
-N("aK",e,true)
-N("bH",e,true)
-N("b2",e,150,false)
+N("b7",e,false,false,false)
+N("aL",e,true)
+N("bI",e,true)
+N("b3",e,150,false)
 st.e,st.model,st.size,st.at=e,item.model,sizeOf(key),nil
 return true
 end
@@ -5961,8 +5964,8 @@ local low=st.size and st.size.mid.z - st.size.s.z/2 or 0
 st.rot={x=Bau.tilt,y=0,z=r.z+Bau.turn}
 st.at={x=at.x,y=at.y,z=at.z - low+Bau.lift}
 put(st.e,st.at)
-N("bF",st.e,st.rot,2,true)
-N("b2",st.e,math.floor(140+30*math.sin(now/260)),false)
+N("bG",st.e,st.rot,2,true)
+N("b3",st.e,math.floor(140+30*math.sin(now/260)),false)
 local wide=st.size and math.max(st.size.s.x,st.size.s.y)/2+0.3 or 1.5
 hud.holo={Show.ring(st.at,math.min(wide,12),at.z+0.1),Show.ring(st.at,math.min(wide,12),at.z+(st.size and st.size.s.z or 1))}
 end
@@ -5971,7 +5974,7 @@ local function letGo(throw)
 local e=Grav.e
 Grav.e=nil
 if not there(e)then return end
-N("bA",e,true)
+N("bB",e,true)
 if throw then
 local _,d=eyes()
 Grav.push={e=e,till=now+180,x=d.x*Grav.force,y=d.y*Grav.force,z=d.z*Grav.force+2}
@@ -5981,16 +5984,16 @@ local function grab()
 local _,e=aimRay(80)
 if not there(e)then e=aimedAt()end
 if not there(e)then return note("Schau auf ein Auto, eine Person oder einen Gegenstand")end
-if N("aY",e)and N("dB",e,false,false,false)then e=N("d8",e,false)end
+if N("aZ",e)and N("dC",e,false,false,false)then e=N("d9",e,false)end
 if not there(e)or e==me()or e==car()or isGuard(e)then return note("Das kannst du nicht greifen")end
-Grav.ped=N("aY",e)
-if not Grav.ped and not N("aZ",e)and not N("aX",e)then
+Grav.ped=N("aZ",e)
+if not Grav.ped and not N("b0",e)and not N("aY",e)then
 return note("Schau auf ein Auto, eine Person oder einen Gegenstand")
 end
-if Grav.ped then N("dS",e,true)end
-N("aK",e,false)
-N("b9",e,true)
-N("bA",e,false)
+if Grav.ped then N("dU",e,true)end
+N("aL",e,false)
+N("bA",e,true)
+N("bB",e,false)
 Grav.e,Grav.kick=e,0
 end
 function Grav.frame()
@@ -6010,9 +6013,9 @@ end
 local e=Grav.e
 if not e then return end
 if not there(e)then Grav.e=nil return end
-if Grav.ped and now>Grav.kick and not N("dF",e)then
+if Grav.ped and now>Grav.kick and not N("dG",e)then
 Grav.kick=now+600
-N("aH",e,1,{x=0,y=0,z=5},{x=0,y=0,z=0},0,false,true,true,false,true)
+N("aI",e,1,{x=0,y=0,z=5},{x=0,y=0,z=0},0,false,true,true,false,true)
 end
 local c,d=eyes()
 local reach=Grav.dist+distance(c,where(me()))
@@ -6021,7 +6024,7 @@ local v=sub(want,at)
 local len=math.sqrt(v.x*v.x+v.y*v.y+v.z*v.z)*8
 local k=len>60 and 480/len or 8
 speedOf(e,v.x*k,v.y*k,v.z*k)
-N("bO",at,60,210,255,6.0,4.0)
+N("bP",at,60,210,255,6.0,4.0)
 hud.holo={Show.ring(at,1.4,at.z - 0.5),Show.ring(at,1.4,at.z+0.7)}
 end
 function Play.gravity(p)
@@ -6037,16 +6040,16 @@ local Auto=store.get("autopilot",{speed=1,style=2})
 local KMH,OWNKMH={50,80,120,160,200},{60,110,180}
 local function kmh()return KMH[Auto.speed - 1] or OWNKMH[Auto.style] end
 local STYLE={{786603,0.0,25000},{786468,0.5,8000},{bit32.bor(1074528293,256,512,2097152),1.0,8000}}
-local function driving()local v=car()return v and N("fF",v,-1)==me()and v or nil end
+local function driving()local v=car()return v and N("fH",v,-1)==me()and v or nil end
 local function pace()return(Auto.slow and math.min(kmh(),40)or kmh())/3.6 end
 local function hurry()
-N("f5",me(),pace())
+N("f7",me(),pace())
 end
 local function roadNear(at,z)
 local best,most=nil,150
 for _,h in ipairs({at.z,z})do
 local out,dir=buffer.create(32),buffer.create(16)
-if N("d0",{x=at.x,y=at.y,z=h},out,dir,1,3.0,false)then
+if N("d1",{x=at.x,y=at.y,z=h},out,dir,1,3.0,false)then
 local n={x=buffer.readf32(out,0),y=buffer.readf32(out,4),z=buffer.readf32(out,8)}
 if flat(n,at)<most then best,most=n,flat(n,at)end
 end
@@ -6055,36 +6058,36 @@ return best or at
 end
 local function drive(v)
 local s,p=STYLE[Auto.style],me()
-N("dK",p,1.0)
-N("dL",p,s[2])
+N("dM",p,1.0)
+N("dN",p,s[2])
 local flags=s[1]
 if not Auto.to then
-N("fD",p,v,pace(),flags,false)
+N("fF",p,v,pace(),flags,false)
 elseif not Auto.direct then
 flags=bit32.bor(flags,0x4000000)
-N("fD",p,v,pace(),flags,true)
+N("fF",p,v,pace(),flags,true)
 else
-N("fC",p,v,Auto.road,pace(),1,0,flags,7.5,-1.0)
+N("fE",p,v,Auto.road,pace(),1,0,flags,7.5,-1.0)
 end
-N("f6",p,flags)
-N("dM",p,s[2])
+N("f8",p,flags)
+N("dO",p,s[2])
 hurry()
 end
 local function autoOff(why)
 if not Auto.car then return end
 Auto.car,Auto.back,Auto.brake=nil,nil,nil
-if there(me())then N("f3",me(),false,false)end
+if there(me())then N("f5",me(),false,false)end
 if why then note(why)end
 end
 local function autoOn(wander)
 local v=driving()
 if not v then return note("Setz dich zuerst ans Steuer")end
-if not N("fJ",vh.model_key(v))and not N("fI",vh.model_key(v))then
+if not N("fL",vh.model_key(v))and not N("fK",vh.model_key(v))then
 return note("Der Autopilot kann nur Autos und Motorräder")
 end
-if not wander and not N("c9")then return note("Setze zuerst einen Wegpunkt auf der Karte")end
+if not wander and not N("cA")then return note("Setze zuerst einen Wegpunkt auf der Karte")end
 local at=where(v)
-Auto.to=not wander and N("cA")or nil
+Auto.to=not wander and N("cB")or nil
 if Auto.to and flat(at,Auto.to)<15 then return note("Du bist schon da")end
 Auto.road=Auto.to and roadNear(Auto.to,at.z)
 Auto.car,Auto.since,Auto.still,Auto.tries=v,now,nil,0
@@ -6104,25 +6107,25 @@ if input.is_down(k)then return autoOff("Autopilot aus, du fährst wieder selbst"
 end
 end
 if Auto.brake then
-local s=N("aU",v)
+local s=N("aV",v)
 if s<1 or now>Auto.brake then
-N("g1",v,0.0,false)
+N("g3",v,0.0,false)
 return autoOff("Du bist da")
 end
 if now>=(Auto.nextBrake or 0)then
 Auto.nextBrake=now+100
-N("g1",v,s*0.8,false)
+N("g3",v,s*0.8,false)
 end
 return
 end
 if Auto.back then
-if now<Auto.back then return N("g1",v,-4.0,false)end
+if now<Auto.back then return N("g3",v,-4.0,false)end
 Auto.back=nil
 return drive(v)
 end
 if now<(Auto.next or 0)then return end
 Auto.next=now+250
-local at,speed=where(v),N("aU",v)
+local at,speed=where(v),N("aV",v)
 Auto.sum,Auto.count,Auto.top=Auto.sum+speed*3.6,Auto.count+1,math.max(Auto.top,speed*3.6)
 if Auto.count % 8==0 then hurry()end
 if Auto.count==80 then
@@ -6131,13 +6134,13 @@ Auto.sum,Auto.count,Auto.top=0,0,0
 end
 if Auto.to then
 local left=math.min(flat(at,Auto.to),flat(at,Auto.road))
-if left<15 or left<80 and not N("c9")then
-N("f3",me(),false,false)
+if left<15 or left<80 and not N("cA")then
+N("f5",me(),false,false)
 Auto.brake=now+4000
 return
 end
-if not N("c9")then return autoOff("Autopilot aus, der Wegpunkt ist weg")end
-local w=N("cA")
+if not N("cA")then return autoOff("Autopilot aus, der Wegpunkt ist weg")end
+local w=N("cB")
 if flat(w,Auto.to)>25 then
 Auto.to,Auto.road,Auto.slow,Auto.direct,Auto.best,Auto.bestAt=w,roadNear(w,at.z),false,false,math.huge,now
 return drive(v)
@@ -6163,8 +6166,8 @@ end
 local Drift={on=false,how=2,best=store.get("drift",0),chain=0,held=0}
 local function driftOff()
 if there(Drift.car)then
-N("gA",Drift.car,false)
-N("fT",Drift.car,POWER[S.power])
+N("gC",Drift.car,false)
+N("fV",Drift.car,POWER[S.power])
 end
 Drift.car,Drift.loose,hud.game=nil,nil,nil
 end
@@ -6191,7 +6194,7 @@ driftOff()
 Drift.car=v
 end
 if not v or Auto.car then return end
-local at,f,s=where(v),N("aN",v),N("aU",v)
+local at,f,s=where(v),N("aO",v),N("aV",v)
 local m=Drift.at and sub(at,Drift.at)or{x=0,y=0}
 Drift.at=at
 local way=math.sqrt(m.x*m.x+m.y*m.y)
@@ -6203,9 +6206,9 @@ local loose=s>5 and(Drift.how==3 or pull or angle>9 or Drift.how==2 and steer an
 if angle>65 and not pull then loose=false end
 if loose~=Drift.loose then
 Drift.loose=loose
-N("gA",v,loose)
+N("gC",v,loose)
 end
-N("fT",v,math.max(POWER[S.power],loose and 1.8 or 1.2))
+N("fV",v,math.max(POWER[S.power],loose and 1.8 or 1.2))
 if Drift.speed and Drift.speed - s>9 and Drift.chain>0 then
 note("Verloren: " .. math.floor(Drift.chain).. " Punkte")
 Drift.chain,Drift.held=0,0
@@ -6254,16 +6257,16 @@ store.set("drift",0)
 end)
 local Zom={all={},best=store.get("zombies",{0,0}),night=true,size=2}
 local function unarm(e)
-for class=1,3 do N("i5",e,class)end
-local fists=N("i2",e)
-if fists and fists~=0 then N("hY",e,fists,true,0,false,false,0)end
+for class=1,3 do N("i7",e,class)end
+local fists=N("i4",e)
+if fists and fists~=0 then N("i0",e,fists,true,0,false,false,0)end
 end
 local function turnZombie(e,mine)
 unarm(e)
-N("b3",e,true,true)
-N("dI",e,true)
-N("dU",e,46,true)
-N("dU",e,5,true)
+N("b4",e,true,true)
+N("dK",e,true)
+N("dW",e,46,true)
+N("dW",e,5,true)
 fight(e,me())
 table.insert(Zom.all,{e=e,mine=mine})
 end
@@ -6273,18 +6276,18 @@ Zom.on,hud.game=false,nil
 for _,z in ipairs(Zom.all)do
 if there(z.e)then
 if z.mine then vh.delete_entity(z.e)else
-N("dI",z.e,false)
-N("f3",z.e,false,false)
-N("b4",handleBuffer(z.e))
+N("dK",z.e,false)
+N("f5",z.e,false,false)
+N("b5",handleBuffer(z.e))
 end
 end
 end
 Zom.all={}
-if not S.never then N("c8",me(),false)end
+if not S.never then N("c9",me(),false)end
 if Zom.sky then
 Zom.sky=nil
-N("cC")
-N("aG",Zom.hour or 12,0,0,false)
+N("cD")
+N("aH",Zom.hour or 12,0,0,false)
 end
 if Zom.points>Zom.best[1] then
 Zom.best={Zom.points,Zom.wave}
@@ -6297,18 +6300,18 @@ local function nextWave()
 Zom.wave+=1
 Zom.left=({4,6,10})[Zom.size]+Zom.wave*2
 Zom.pause=now+4000
-N("i4",me())
+N("i6",me())
 note("Welle " .. Zom.wave .. " kommt, Munition ist voll")
 end
 local function startZombies()
 if Zom.on then return end
-if N("hD")then return note("Nicht in einer Mission")end
+if N("hF")then return note("Nicht in einer Mission")end
 if not alive(me())then return end
 Zom.on,Zom.wave,Zom.points,Zom.all,Zom.making=true,0,0,{},false
 if Zom.night then
-Zom.sky,Zom.hour=true,N("aE")
-N("aG",23,0,0,false)
-N("cJ",vise.joaat("fog"),true,true,false,0.0,2,false)
+Zom.sky,Zom.hour=true,N("aF")
+N("aH",23,0,0,false)
+N("cK",vise.joaat("fog"),true,true,false,0.0,2,false)
 end
 if S.god then note("Unsterblich ist an, so kannst du nicht verlieren")end
 menu.open=false
@@ -6326,7 +6329,7 @@ local key=g[1] and vh.find_model(g[math.random(#g)])
 local e=key and vh.spawn_ped(key,{x=x,y=y,z=at.z+1},a+math.pi/2)
 if e then
 if not Zom.on then return vh.delete_entity(e)end
-N("bH",e,true)
+N("bI",e,true)
 return turnZombie(e,true)
 end
 end
@@ -6335,7 +6338,7 @@ end
 function Zom.frame()
 if not Zom.on then return end
 for _,z in ipairs(Zom.all)do
-if not z.dead then N("e0",z.e,math.min(0.95+Zom.wave*0.04,1.4))end
+if not z.dead then N("e2",z.e,math.min(0.95+Zom.wave*0.04,1.4))end
 end
 hud.game={"WELLE " .. Zom.wave,tostring(Zom.points),string.format("Noch %d Zombies     Rekord %d",Zom.left+Zom.alive,Zom.best[1]),nil}
 end
@@ -6343,8 +6346,8 @@ Zom.alive=0
 function Zom.slow()
 if not Zom.on then return end
 if not alive(me())then return stopZombies("Die Zombies haben gewonnen")end
-N("eC",me())
-N("c8",me(),true)
+N("eE",me())
+N("c9",me(),true)
 local c,n=where(me()),0
 for i=#Zom.all,1,-1 do
 local z=Zom.all[i]
@@ -6366,7 +6369,7 @@ Zom.left+=1
 else
 n+=1
 unarm(z.e)
-if not N("dC",z.e,me())then fight(z.e,me())end
+if not N("dD",z.e,me())then fight(z.e,me())end
 end
 end
 Zom.alive=n
@@ -6377,7 +6380,7 @@ return
 end
 if n>=18 or Zom.making then return end
 for _,x in ipairs(More.around(c,45,0))do
-if Zom.left>0 and n<18 and alive(x.e)and not N("dB",x.e,false,false,false)and More.ambient(x.e)then
+if Zom.left>0 and n<18 and alive(x.e)and not N("dC",x.e,false,false,false)and More.ambient(x.e)then
 local known=false
 for _,z in ipairs(Zom.all)do known=known or z.e==x.e end
 if not known then
@@ -6459,7 +6462,7 @@ end
 local soft=Path.loop and r.t or r.t*r.t*(3 - 2*r.t)
 local x=curve(soft*(#Path.points - 1))
 shot.at,shot.rot,shot.fov={x=x[1],y=x[2],z=x[3]},{x=x[4],y=x[5],z=x[6]},x[7]
-shot.look,shot.v=N("a7",2),{x=0,y=0,z=0}
+shot.look,shot.v=N("a8",2),{x=0,y=0,z=0}
 return true
 end
 local buildPath
@@ -6474,7 +6477,7 @@ hud.marks=nil
 if not shot.cam or shot.play or not shot.hints or #Path.points==0 then return end
 hud.marks={}
 for i,q in ipairs(Path.points)do
-if N("bP",{x=q[1],y=q[2],z=q[3]},bx,by)then
+if N("bQ",{x=q[1],y=q[2],z=q[3]},bx,by)then
 table.insert(hud.marks,{buffer.readf32(bx,0),buffer.readf32(by,0),i})
 end
 end
@@ -6549,7 +6552,7 @@ end
 addPlay()
 function Play.addRide()
 local shot,sizeOf,ray=Studio.shot,Studio.sizeOf,Play.ray
-local function speedOf(v)return N("aU",v)end
+local function speedOf(v)return N("aV",v)end
 local C=store.get("fahrkamera",{dist=2,fast=true})
 local OWN={
 {"Entfernung","far",0,0.5,61,15,"%.1f m"},{"Höhe","up",-0.5,0.25,43,9,"%.2f m"},{"Zur Seite","side",-5,0.25,41,21,"%+.2f m"},
@@ -6563,9 +6566,9 @@ local FAR={0.75,1,1.4}
 local page_=newPage("Fahrkamera")
 local function camOff(quick)
 if not cam then return end
-N("a9",false,true,quick and 0 or 250,true,false,0)
-N("aA",cam,false)
-N("a2",cam,false)
+N("aA",false,true,quick and 0 or 250,true,false,0)
+N("aB",cam,false)
+N("a3",cam,false)
 cam,held,pos,look,spot=nil,nil,nil,nil,nil
 end
 local function toward(from,to)
@@ -6578,7 +6581,7 @@ local size=sizeOf(vh.model_key(v))or{mid={x=0,y=0,z=0},s={x=2,y=4.8,z=1.5}}
 local s,mid,at,speed=size.s,size.mid,where(v),speedOf(v)
 local far,fov=FAR[C.dist],50+(C.fast and math.min(speed/60,1)*16 or 0)
 if mode==11 then
-local r=C.still and{x=0,z=N("aT",v,2).z}or N("a7",2)
+local r=C.still and{x=0,z=N("aU",v,2).z}or N("a8",2)
 local dir,side={x=-math.sin(r.z)*math.cos(r.x),y=math.cos(r.z)*math.cos(r.x),z=math.sin(r.x)},own(3)
 local eye={x=at.x,y=at.y,z=at.z+own(2)}
 local long=own(1)
@@ -6587,7 +6590,7 @@ local wall=long>1 and ray(eye,to,v)
 if wall then to=soft(wall,eye,0.12)end
 return to,{x=math.clamp(r.x+math.rad(own(4)),-1.5,1.5),y=0,z=r.z},math.deg(2*math.atan(math.tan(math.rad(fov/2))/own(5)))
 elseif mode<=3 then
-local r,low=N("a7",2),mode==2
+local r,low=N("a8",2),mode==2
 local pitch=math.clamp(low and r.x*0.6+0.06 or r.x - 0.06,-0.9,low and 0.12 or 0.3)
 local d={x=-math.sin(r.z)*math.cos(pitch),y=math.cos(r.z)*math.cos(pitch),z=math.sin(pitch)}
 local eye={x=at.x,y=at.y,z=at.z+(low and 0.45 or 1.6)}
@@ -6598,11 +6601,11 @@ if wall then to=soft(wall,eye,0.12)end
 return to,{x=pitch,y=0,z=r.z},fov
 elseif mode<=7 then
 local o=({{0,0.52,-0.12},{0,0.2,0.32},{0,-0.08,0.68},{-0.8,-0.02,-0.08}})[mode - 3]
-local r=N("aT",v,2)
+local r=N("aU",v,2)
 local off={x=mid.x+o[1]*s.x,y=mid.y+o[2]*s.y,z=mid.z+o[3]*s.z}
 return nil,{x=r.x,y=r.y,z=r.z -(mode==7 and 0.1 or 0)},fov+8,off
 end
-local f=N("aN",v)
+local f=N("aO",v)
 local goal
 if mode==8 then
 spin+=dt*0.12
@@ -6630,30 +6633,30 @@ local attached=nil
 local function camFrame()
 local v=mode>1 and car()or nil
 if not v or shot.cam or live.noclip or hud.stage or not alive(me())then return camOff(shot.cam~=nil)end
-if cam and(held~=v or not N("a4",cam))then camOff(true)end
+if cam and(held~=v or not N("a5",cam))then camOff(true)end
 local dt=math.clamp((now - last)/1000,0.001,0.1)
 last=now
 local at,rot,fov,off=view(v,dt)
 if not cam then
-cam=N("a1",vise.joaat("DEFAULT_SCRIPTED_CAMERA"),at or where(v),rot,fov,true,2)
+cam=N("a2",vise.joaat("DEFAULT_SCRIPTED_CAMERA"),at or where(v),rot,fov,true,2)
 if not cam or cam<=0 then
 cam,mode=nil,1
 return note("Die Kamera geht gerade nicht")
 end
 held,attached=v,nil
-N("aA",cam,true)
-N("a9",true,true,250,true,false,0)
+N("aB",cam,true)
+N("aA",true,true,250,true,false,0)
 end
 if off then
-if attached~=mode then N("a0",cam,v,off,true)end
+if attached~=mode then N("a1",cam,v,off,true)end
 attached=mode
 else
-if attached then N("a3",cam)end
+if attached then N("a4",cam)end
 attached=nil
-N("aB",cam,at,false)
+N("aC",cam,at,false)
 end
-N("aD",cam,rot,2,false)
-N("aC",cam,fov)
+N("aE",cam,rot,2,false)
+N("aD",cam,fov)
 end
 function page_.enter()
 local p=page_
@@ -6705,7 +6708,7 @@ table.insert(home.items,7,{kind="link",label="Fahrkamera",page=page_})
 end
 Play.addRide()
 local Upd=(function()
-local VERSION="3.4"
+local VERSION="3.5"
 local page,seen,row=newPage("Updates"),nil,nil
 local function state()
 if not vise.exports.has("neon.update")then return "fehlt","","" end
@@ -6783,38 +6786,38 @@ return{page=page,slow=slow}
 end)()
 local jumped=false
 local function shots()
-if not N("dG",me())then return end
+if not N("dH",me())then return end
 local e=aimedAt()
 if not e or isGuard(e)then return end
-if S.onehit and N("aY",e)then N("bC",e,0,me(),false,false)end
-if S.explosive then N("bK",where(e),2,1.0,true,false,0.5)end
+if S.onehit and N("aZ",e)then N("bD",e,0,me(),false,false)end
+if S.explosive then N("bL",where(e),2,1.0,true,false,0.5)end
 More.shot(e)
 end
 local function everyFrame()
 local p=me()
 if not p then return end
 if live.noclip then fly()end
-if RUN[S.run]~=1.0 then N("e0",p,RUN[S.run])end
+if RUN[S.run]~=1.0 then N("e2",p,RUN[S.run])end
 if S.never then
-N("eC",p)
-N("c8",p,true)
+N("eE",p)
+N("c9",p,true)
 end
 if S.jump then
-local jumping=N("dD",p)
+local jumping=N("dE",p)
 if jumping and not jumped then
-local f=N("aN",p)
-N("bG",p,{x=f.x*8,y=f.y*8,z=16})
+local f=N("aO",p)
+N("bH",p,{x=f.x*8,y=f.y*8,z=16})
 end
 jumped=jumping
 end
 if S.explosive or S.onehit or S.gun~=1 then shots()end
 if S.power~=1 then
 local v=car()
-if v then N("fT",v,POWER[S.power])end
+if v then N("fV",v,POWER[S.power])end
 end
 More.crowdFrame()
-if S.flee then N("eJ",p)end
-if live.slow~=1 then N("cI",SPEED[live.slow])end
+if S.flee then N("eL",p)end
+if live.slow~=1 then N("cJ",SPEED[live.slow])end
 More.frame(p)
 Studio.frame()
 Show.frame()
@@ -6827,30 +6830,30 @@ local function twiceASecond()
 local p=me()
 if not p then return end
 if S.god then
-N("bD",p,true)
-N("b5",p,false)
+N("bE",p,true)
+N("b6",p,false)
 end
 if S.never then
 if not maxStars then
-local most=N("eE")
+local most=N("eG")
 maxStars=most>0 and most or 5
 end
-N("eL",0)
+N("eN",0)
 end
-if S.police then N("eO",p,true)end
-if S.ignore then N("eK",p,true)end
-if S.ragdoll then N("dS",p,false)end
-if S.invisible then N("bH",p,false)end
-if S.ammo then N("i8",p,true)end
-if S.noCops then N("dJ",false)end
+if S.police then N("eQ",p,true)end
+if S.ignore then N("eM",p,true)end
+if S.ragdoll then N("dU",p,false)end
+if S.invisible then N("bI",p,false)end
+if S.ammo then N("iA",p,true)end
+if S.noCops then N("dL",false)end
 local v=car()
 if S.carGod then
 if godCar and not(godCar==v)then OFF.carGod()end
 if v then
 godCar=v
-N("bD",v,true)
-N("fS",v,false)
-N("gB",v,false)
+N("bE",v,true)
+N("fU",v,false)
+N("gD",v,false)
 end
 end
 if S.carFix and v then fix(v)end
@@ -6867,16 +6870,16 @@ local function release()
 for key,f in pairs(OFF)do
 if S[key] then f()end
 end
-if RUN[S.run]~=1.0 then N("e0",me(),1.0)end
+if RUN[S.run]~=1.0 then N("e2",me(),1.0)end
 local v=car()
-if S.power~=1 and v then N("fT",v,0.0)end
+if S.power~=1 and v then N("fV",v,0.0)end
 setNoclip(false)
 More.off()
 Play.off()
 Studio.off()
 if live.slow~=1 then setSpeed(1)end
-if live.gravity~=1 then N("cW",0)end
-if live.clock then N("aF",false,false)end
+if live.gravity~=1 then N("cX",0)end
+if live.clock then N("aG",false,false)end
 live.gravity,live.clock=1,false
 end
 local function buildAll()
