@@ -1,7 +1,0 @@
-version 3.5
-plugin 1
-neu Der Tacho kommt nur noch, wenn du im Fahrzeug sitzt
-datei neon-teile.luau 244137 c9f316e496e9d73501bd48d70fb761c3c3d7941031c1999958bc51427894f578
-datei neon-kleidung.luau 235451 49ad605e9eda14e5a2c16b42a8638e686d0eb0a9f2f30bced7963ec9278f361f
-datei neon-waffen.luau 107298 c320e9fa69456400698536128a0ae6bb9006658a8d8fa1d48f506e9bb3aa760d
-datei neon-trainer.luau 245373 213360bbe300b7df56b7a86bab6011f3e1a218dca9df195ae067d426f52c470a
